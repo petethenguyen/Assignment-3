@@ -1,0 +1,280 @@
+/*
+  Peter Nguyen portfolio — Tailwind CSS v4 source.
+  Build:  npm run build   (writes assets/site.css)
+  Watch:  npm run dev
+*/
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Dark mode
+   Follows the browser / OS preference by default. The theme button
+   only overrides it for the current visit (see assets/main.js).
+   Works without JavaScript through the media query.
+---------------------------------------------------------------- */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------
+   Colour tokens: "Mekong" palette
+   Paddy green from the rice fields of western Vietnam,
+   blueprint cobalt for the backstage view.
+---------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --paper: #f3f6f1;   /* rice paper */
+  --surface: #ffffff;
+  --soft: #e4ede5;    /* young rice */
+  --ink: #13201a;     /* river mud */
+  --muted: #4b5b51;
+  --line: #c6d2c8;
+  --accent: #1c6b43;  /* paddy */
+  --on-accent: #ffffff;
+  --bp: #2450d6;      /* blueprint cobalt */
+  --bp-soft: rgb(36 80 214 / 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1e17;
+    --surface: #15281f;
+    --soft: #1b3227;
+    --ink: #e8f0e9;
+    --muted: #a6b8ac;
+    --line: #2c4537;
+    --accent: #8fd4a8;
+    --on-accent: #0f1e17;
+    --bp: #86b4ff;
+    --bp-soft: rgb(134 180 255 / 0.09);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1e17;
+  --surface: #15281f;
+  --soft: #1b3227;
+  --ink: #e8f0e9;
+  --muted: #a6b8ac;
+  --line: #2c4537;
+  --accent: #8fd4a8;
+  --on-accent: #0f1e17;
+  --bp: #86b4ff;
+  --bp-soft: rgb(134 180 255 / 0.09);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-bp: var(--bp);
+  --color-bp-soft: var(--bp-soft);
+}
+
+@theme {
+  /* Both typefaces are made in Vietnam:
+     Be Vietnam Pro (Lâm Bảo, Tony Le, ViệtAnh Nguyễn) and
+     Xanh Mono (Yellow Type Foundry). */
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Xanh Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Type scale: 4:3 ratio, from 16px body */
+  --text-display: clamp(2.5rem, 1.2rem + 5.2vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-lede: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --text-lede--line-height: 1.6;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------
+   Base
+---------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--bp);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Components
+---------------------------------------------------------------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-[0.95rem] font-semibold transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply bg-accent text-on-accent hover:bg-ink hover:text-paper;
+  }
+  .btn-quiet {
+    @apply text-ink ring-1 ring-line ring-inset hover:bg-soft;
+  }
+
+  /* Line of visibility (hero) */
+  .lov-line {
+    stroke-dasharray: 10 8;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lov-draw {
+      animation: lov-draw 1.4s var(--ease-out-soft) 0.25s both;
+    }
+  }
+  @keyframes lov-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  /* Grade letter on the "path" report card */
+  .grade {
+    @apply grid size-16 place-items-center rounded-2xl text-3xl font-extrabold sm:size-20 sm:text-4xl;
+  }
+
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(90deg); }
+}
+
+/* ---------------------------------------------------------------
+   Backstage mode
+   Toggled by the "Go backstage" button. Reveals the grid, specs
+   and live accessibility checks behind the page.
+---------------------------------------------------------------- */
+.bp-grid { display: none; }
+
+[data-backstage] .bp-grid {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--bp-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+[data-backstage] .bp-grid .bp-cols {
+  height: 100%;
+}
+[data-backstage] .bp-grid .bp-cols > span {
+  background: color-mix(in oklab, var(--bp) 5%, transparent);
+  border-inline: 1px dashed color-mix(in oklab, var(--bp) 35%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-backstage] .bp-grid {
+    animation: bp-wipe 0.7s var(--ease-out-soft) both;
+  }
+}
+@keyframes bp-wipe {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+[data-backstage] [data-spec] {
+  outline: 1.5px dashed var(--bp);
+  outline-offset: 6px;
+}
+[data-backstage] [data-spec].is-flashing {
+  outline-style: solid;
+  outline-width: 3px;
+}
+
+/* Docked inspector on large screens: the page slides over like dev tools */
+@media (min-width: 64rem) {
+  body { transition: padding-right 0.45s var(--ease-out-soft); }
+  [data-backstage] body { padding-right: 24rem; }
+  [data-backstage] .bp-grid { right: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none !important; }
+}
+
+/* Numbered redline markers */
+.bp-layer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 0;
+  z-index: 20; /* above the page, below the sticky header */
+  pointer-events: none;
+}
+.bp-marker {
+  position: absolute;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.5rem;
+  padding: 0 0.6rem 0 0.15rem;
+  border-radius: 999px;
+  background: var(--bp);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.bp-marker .bp-num {
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--bp);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bp-marker {
+    animation: tag-in 0.35s var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 50ms + 0.2s);
+  }
+}
+@keyframes tag-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* View transition for the theme switch (circular reveal) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
