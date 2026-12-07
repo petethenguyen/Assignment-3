@@ -1,0 +1,23 @@
+{
+  "name": "peter-nguyen-portfolio",
+  "version": "1.0.0",
+  "description": "UX220 Assignment 3: portfolio built with Tailwind CSS v4",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o assets/site.css --minify",
+    "dev": "tailwindcss -i src/input.css -o assets/site.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petethenguyen/Assignment-3.git"
+  },
+  "bugs": {
+    "url": "https://github.com/petethenguyen/Assignment-3/issues"
+  },
+  "homepage": "https://github.com/petethenguyen/Assignment-3#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
