@@ -3,6 +3,7 @@
   1. Theme: follows the browser's light/dark preference; the button overrides it for this visit only.
   2. Navigation: marks the section you're reading with aria-current.
   3. Backstage: reveals the grid, design notes and live accessibility checks behind the page.
+  4. Scroll effects: lines draw in, grades stamp on, a progress line follows you.
 */
 (() => {
   const root = document.documentElement;
@@ -363,6 +364,13 @@
         ok: skipped === 0 && h1s === 1,
       },
       {
+        label: "Motion",
+        value: reduceMotion.matches
+          ? "Scroll effects are off, because your system asks for reduced motion"
+          : "Scroll effects are on. They switch off if your system asks for reduced motion",
+        ok: true,
+      },
+      {
         label: "Typefaces",
         value: "Be Vietnam Pro and Xanh Mono, both made in Vietnam",
         ok: true,
@@ -413,6 +421,8 @@
     toggleLabel.textContent = on ? "Back to frontstage" : "Go backstage";
 
     if (on) {
+      revealAll();
+      talk.style.transform = "";
       renderAudit();
       renderNotes();
       placeMarkers();
@@ -448,4 +458,56 @@
   addEventListener("resize", relayout);
   new ResizeObserver(relayout).observe(document.body);
   document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", relayout));
+
+  /* ------------------------------------------------------------------
+     4. Scroll effects
+  ------------------------------------------------------------------ */
+  const revealEls = [...document.querySelectorAll("[data-reveal]")];
+  const revealAll = () => revealEls.forEach((el) => el.classList.add("is-in"));
+
+  if ("IntersectionObserver" in window) {
+    const revealer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          revealer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.25, rootMargin: "0px 0px -8% 0px" }
+    );
+    revealEls.forEach((el) => revealer.observe(el));
+  } else {
+    revealAll();
+  }
+
+  const progress = document.getElementById("scroll-progress");
+  const talk = document.getElementById("contact-title");
+  let scrollQueued = false;
+
+  function onScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+
+      if (reduceMotion.matches || backstageOn()) {
+        talk.style.transform = "";
+        return;
+      }
+      // "Let's talk." slides in from the screen edge as its section scrolls into view.
+      // It never leaves its green section, so its colour contrast is always measurable.
+      const top = talk.getBoundingClientRect().top;
+      const t = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight * 0.75)));
+      const eased = 1 - (1 - t) ** 3;
+      const room = Math.max(0, talk.offsetLeft - 8);
+      talk.style.transform = `translateX(${(-(1 - eased) * room).toFixed(1)}px)`;
+    });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  reduceMotion.addEventListener("change", onScroll);
+  onScroll();
 })();
