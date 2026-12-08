@@ -272,6 +272,86 @@
   to   { opacity: 1; transform: none; }
 }
 
+/* ---------------------------------------------------------------
+   Scroll effects
+   Lines draw themselves as you scroll, like a blueprint being sketched.
+   Text is never hidden; only lines, shapes and grade stamps animate.
+   Everything here is skipped when the system asks for reduced motion,
+   and when JavaScript is off (no .js class), so nothing stays hidden.
+---------------------------------------------------------------- */
+.h-line::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  margin-top: 0.9rem;
+  border-top: 3px dashed var(--bp);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .h-line::after {
+    transform: scaleX(0);
+    transition: transform 0.9s var(--ease-out-soft) 0.15s;
+  }
+  .js .h-line.is-in::after { transform: scaleX(1); }
+
+  /* SVG strokes that draw along their length (needs pathLength="1") */
+  .js [data-reveal] .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.3s var(--ease-out-soft);
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+  .js [data-reveal].is-in .draw { stroke-dashoffset: 0; }
+
+  /* Lines that grow from the left */
+  .js [data-reveal] .grow-x {
+    transform: scaleX(0);
+    transform-box: fill-box;
+    transform-origin: left center;
+    transition: transform 1s var(--ease-out-soft);
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+
+  /* Shapes that rise into place */
+  .js [data-reveal] .pop {
+    opacity: 0;
+    transform: translateY(8px);
+    transform-box: fill-box;
+    transition: opacity 0.45s ease-out, transform 0.6s var(--ease-out-soft);
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+
+  /* Circles that bloom from their centre */
+  .js [data-reveal] .grow {
+    transform: scale(0);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.7s cubic-bezier(0.2, 1.4, 0.4, 1);
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+
+  /* The MapleSky plane flies from Toronto towards Vancouver */
+  .js [data-reveal] .fly {
+    opacity: 0;
+    transform: translateX(-110px);
+    transition: transform 1.2s var(--ease-out-soft), opacity 0.3s ease-out;
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+
+  /* Report-card grades get stamped on */
+  .js [data-reveal] .stamp {
+    opacity: 0;
+    transform: scale(1.6) rotate(-12deg);
+    transition: transform 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) 0.1s, opacity 0.2s ease-out 0.1s;
+  }
+
+  .js [data-reveal].is-in :is(.grow-x, .pop, .grow, .fly, .stamp) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* View transition for the theme switch (circular reveal) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
