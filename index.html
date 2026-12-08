@@ -12,6 +12,7 @@
 
   <!-- Set the theme from the browser preference before first paint -->
   <script>
+    document.documentElement.classList.add("js");
     document.documentElement.dataset.theme =
       matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   </script>
@@ -28,6 +29,7 @@
 
   <!-- ============ Header and navigation ============ -->
   <header class="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-md">
+    <div id="scroll-progress" class="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-bp" style="transform: scaleX(0)" aria-hidden="true"></div>
     <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-6 py-3 sm:px-10">
       <a href="#top" class="mr-auto rounded-md py-2 text-lg font-bold tracking-tight">Peter Nguyen</a>
 
@@ -97,7 +99,7 @@
     <!-- ============ Work ============ -->
     <section id="work" aria-labelledby="work-title" class="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
       <div class="max-w-2xl">
-        <h2 id="work-title" class="text-title font-bold"
+        <h2 id="work-title" class="h-line text-title font-bold" data-reveal
             data-spec="Generous space between projects so each one gets a full read.">Selected work</h2>
         <p class="mt-4 text-lede text-muted">Research and design projects from my UX program at Laurier.</p>
       </div>
@@ -106,7 +108,7 @@
 
         <!-- Project 1 -->
         <article id="work-blueprint" aria-labelledby="p1-title" class="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-          <figure class="rounded-3xl bg-soft p-5 sm:p-8 md:col-span-7"
+          <figure data-reveal class="rounded-3xl bg-soft p-5 sm:p-8 md:col-span-7"
                   data-spec="Inline SVG drawn with theme colours, so every illustration recolours itself in dark mode.">
             <svg viewBox="0 0 560 340" class="h-auto w-full" role="img" aria-labelledby="p1-svg-title">
               <title id="p1-svg-title">Illustration of a restaurant service blueprint: four lanes for guest actions, frontstage staff, backstage kitchen and support systems, split by a dashed line of visibility.</title>
@@ -117,27 +119,25 @@
                 <text x="16" y="292">Support</text>
               </g>
               <g class="stroke-line" stroke-width="1">
-                <line x1="16" y1="78" x2="544" y2="78"/>
-                <line x1="16" y1="250" x2="544" y2="250"/>
+                <line class="grow-x" style="--d:0" x1="16" y1="78" x2="544" y2="78"/>
+                <line class="grow-x" style="--d:80" x1="16" y1="250" x2="544" y2="250"/>
               </g>
-              <line x1="16" y1="164" x2="544" y2="164" class="stroke-bp" stroke-width="2" stroke-dasharray="8 6"/>
-              <text x="544" y="158" text-anchor="end" class="fill-bp" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600">line of visibility</text>
-              <g class="fill-surface stroke-line" stroke-width="1.5">
-                <rect x="112" y="24" width="86" height="34" rx="9"/><rect x="220" y="24" width="86" height="34" rx="9"/><rect x="328" y="24" width="86" height="34" rx="9"/><rect x="436" y="24" width="86" height="34" rx="9"/>
-                <rect x="112" y="100" width="86" height="34" rx="9"/><rect x="220" y="100" width="86" height="34" rx="9"/><rect x="436" y="100" width="86" height="34" rx="9"/>
-                <rect x="220" y="194" width="86" height="34" rx="9"/><rect x="328" y="194" width="86" height="34" rx="9"/>
-                <rect x="220" y="274" width="86" height="34" rx="9"/><rect x="436" y="274" width="86" height="34" rx="9"/>
-              </g>
-              <rect x="328" y="100" width="86" height="34" rx="9" class="fill-accent"/>
-              <g class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="12" text-anchor="middle">
-                <text x="155" y="45">Arrive</text><text x="263" y="45">Order</text><text x="371" y="45">Eat</text><text x="479" y="45">Pay</text>
-                <text x="155" y="121">Greet, seat</text><text x="263" y="121">Take order</text><text x="479" y="121">Bring bill</text>
-                <text x="263" y="215">Ticket in</text><text x="371" y="215">Cook, plate</text>
-                <text x="263" y="295">POS</text><text x="479" y="295">Payments</text>
-              </g>
-              <text x="371" y="121" text-anchor="middle" class="fill-on-accent" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="700">Serve</text>
-              <g class="stroke-muted" stroke-width="1.5" fill="none">
-                <path d="M155 58v42M263 58v42M371 58v42M479 58v42M263 134v60M306 211h22M371 194v-60M263 228v46M479 134v140"/>
+              <line class="grow-x stroke-bp" style="--d:160" x1="16" y1="164" x2="544" y2="164" stroke-width="2" stroke-dasharray="8 6"/>
+              <text class="pop fill-bp" style="--d:900" x="544" y="158" text-anchor="end" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600">line of visibility</text>
+              <path class="draw stroke-muted" style="--d:450" pathLength="1" stroke-width="1.5" fill="none" d="M155 58v42M263 58v42M371 58v42M479 58v42M263 134v60M306 211h22M371 194v-60M263 228v46M479 134v140"/>
+              <g font-family="Be Vietnam Pro, sans-serif" font-size="12" text-anchor="middle">
+                <g class="pop" style="--d:120"><rect x="112" y="24" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="155" y="45" class="fill-ink">Arrive</text></g>
+                <g class="pop" style="--d:250"><rect x="220" y="24" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="263" y="45" class="fill-ink">Order</text></g>
+                <g class="pop" style="--d:380"><rect x="328" y="24" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="371" y="45" class="fill-ink">Eat</text></g>
+                <g class="pop" style="--d:510"><rect x="436" y="24" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="479" y="45" class="fill-ink">Pay</text></g>
+                <g class="pop" style="--d:210"><rect x="112" y="100" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="155" y="121" class="fill-ink">Greet, seat</text></g>
+                <g class="pop" style="--d:340"><rect x="220" y="100" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="263" y="121" class="fill-ink">Take order</text></g>
+                <g class="pop" style="--d:470"><rect x="328" y="100" width="86" height="34" rx="9" class="fill-accent" stroke-width="1.5"/><text x="371" y="121" class="fill-on-accent" font-weight="700">Serve</text></g>
+                <g class="pop" style="--d:600"><rect x="436" y="100" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="479" y="121" class="fill-ink">Bring bill</text></g>
+                <g class="pop" style="--d:430"><rect x="220" y="194" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="263" y="215" class="fill-ink">Ticket in</text></g>
+                <g class="pop" style="--d:560"><rect x="328" y="194" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="371" y="215" class="fill-ink">Cook, plate</text></g>
+                <g class="pop" style="--d:520"><rect x="220" y="274" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="263" y="295" class="fill-ink">POS</text></g>
+                <g class="pop" style="--d:780"><rect x="436" y="274" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="479" y="295" class="fill-ink">Payments</text></g>
               </g>
             </svg>
           </figure>
@@ -152,7 +152,7 @@
 
         <!-- Project 2 -->
         <article id="work-maplesky" aria-labelledby="p2-title" class="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-          <figure class="rounded-3xl bg-soft p-5 sm:p-8 md:order-last md:col-span-7">
+          <figure data-reveal class="rounded-3xl bg-soft p-5 sm:p-8 md:order-last md:col-span-7">
             <svg viewBox="0 0 560 340" class="h-auto w-full" role="img" aria-labelledby="p2-svg-title">
               <title id="p2-svg-title">Illustration of the MapleSky Airlines booking prototype: a flight search from Toronto to Vancouver with dates, fare options and a search button.</title>
               <rect x="40" y="16" width="480" height="308" rx="18" class="fill-surface stroke-line" stroke-width="1.5"/>
@@ -162,18 +162,22 @@
               <text x="112" y="96" class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="17" font-weight="700">MapleSky</text>
               <text x="80" y="150" class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="30" font-weight="800">YYZ</text>
               <text x="480" y="150" text-anchor="end" class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="30" font-weight="800">YVR</text>
-              <line x1="160" y1="140" x2="400" y2="140" class="stroke-muted" stroke-width="1.5" stroke-dasharray="4 5"/>
-              <path d="M292 140l-22-9-4 2 12 7-12 7 4 2z" class="fill-ink"/>
+              <line class="grow-x stroke-muted" style="--d:150" x1="160" y1="140" x2="400" y2="140" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <path class="fly fill-ink" style="--d:250" d="M292 140l-22-9-4 2 12 7-12 7 4 2z"/>
               <text x="80" y="172" class="fill-muted" font-family="Be Vietnam Pro, sans-serif" font-size="12">Toronto</text>
               <text x="480" y="172" text-anchor="end" class="fill-muted" font-family="Be Vietnam Pro, sans-serif" font-size="12">Vancouver</text>
-              <g class="fill-paper stroke-line" stroke-width="1.5">
-                <rect x="80" y="192" width="190" height="40" rx="10"/><rect x="290" y="192" width="190" height="40" rx="10"/>
+              <g class="pop" style="--d:700">
+                <g class="fill-paper stroke-line" stroke-width="1.5">
+                  <rect x="80" y="192" width="190" height="40" rx="10"/><rect x="290" y="192" width="190" height="40" rx="10"/>
+                </g>
+                <g class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="13">
+                  <text x="96" y="217">Depart: Fri, Dec 18</text><text x="306" y="217">Return: Mon, Dec 28</text>
+                </g>
               </g>
-              <g class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="13">
-                <text x="96" y="217">Depart: Fri, Dec 18</text><text x="306" y="217">Return: Mon, Dec 28</text>
+              <g class="pop" style="--d:900">
+                <rect x="80" y="252" width="400" height="44" rx="22" class="fill-accent"/>
+                <text x="280" y="279" text-anchor="middle" class="fill-on-accent" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700">Search flights</text>
               </g>
-              <rect x="80" y="252" width="400" height="44" rx="22" class="fill-accent"/>
-              <text x="280" y="279" text-anchor="middle" class="fill-on-accent" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700">Search flights</text>
             </svg>
           </figure>
           <div class="md:col-span-5">
@@ -186,7 +190,7 @@
 
         <!-- Project 3 -->
         <article id="work-diary" aria-labelledby="p3-title" class="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-          <figure class="rounded-3xl bg-soft p-5 sm:p-8 md:col-span-7">
+          <figure data-reveal class="rounded-3xl bg-soft p-5 sm:p-8 md:col-span-7">
             <svg viewBox="0 0 560 300" class="h-auto w-full" role="img" aria-labelledby="p3-svg-title">
               <title id="p3-svg-title">Illustration of diary study data: a week of entries shown as dots of different sizes, with a trend line drawn across the days.</title>
               <g class="stroke-line" stroke-width="1">
@@ -194,12 +198,12 @@
                 <line x1="40" y1="173" x2="530" y2="173" stroke-dasharray="3 5"/><line x1="40" y1="106" x2="530" y2="106" stroke-dasharray="3 5"/>
               </g>
               <g class="fill-accent" fill-opacity="0.22">
-                <circle cx="90" cy="190" r="16"/><circle cx="160" cy="150" r="22"/><circle cx="230" cy="168" r="12"/><circle cx="300" cy="118" r="26"/><circle cx="370" cy="96" r="18"/><circle cx="440" cy="126" r="14"/><circle cx="510" cy="78" r="20"/>
+                <circle class="grow" style="--d:100" cx="90" cy="190" r="16"/><circle class="grow" style="--d:210" cx="160" cy="150" r="22"/><circle class="grow" style="--d:320" cx="230" cy="168" r="12"/><circle class="grow" style="--d:430" cx="300" cy="118" r="26"/><circle class="grow" style="--d:540" cx="370" cy="96" r="18"/><circle class="grow" style="--d:650" cx="440" cy="126" r="14"/><circle class="grow" style="--d:760" cx="510" cy="78" r="20"/>
               </g>
               <g class="fill-accent">
-                <circle cx="90" cy="190" r="4"/><circle cx="160" cy="150" r="4"/><circle cx="230" cy="168" r="4"/><circle cx="300" cy="118" r="4"/><circle cx="370" cy="96" r="4"/><circle cx="440" cy="126" r="4"/><circle cx="510" cy="78" r="4"/>
+                <circle class="pop" style="--d:150" cx="90" cy="190" r="4"/><circle class="pop" style="--d:260" cx="160" cy="150" r="4"/><circle class="pop" style="--d:370" cx="230" cy="168" r="4"/><circle class="pop" style="--d:480" cx="300" cy="118" r="4"/><circle class="pop" style="--d:590" cx="370" cy="96" r="4"/><circle class="pop" style="--d:700" cx="440" cy="126" r="4"/><circle class="pop" style="--d:810" cx="510" cy="78" r="4"/>
               </g>
-              <path d="M90 190C125 170 130 150 160 150S205 170 230 168 270 125 300 118 345 98 370 96 415 128 440 126 485 84 510 78" class="stroke-ink" stroke-width="2.5" fill="none"/>
+              <path class="draw stroke-ink" style="--d:500" pathLength="1" d="M90 190C125 170 130 150 160 150S205 170 230 168 270 125 300 118 345 98 370 96 415 128 440 126 485 84 510 78" stroke-width="2.5" fill="none"/>
               <g class="fill-muted" font-family="Be Vietnam Pro, sans-serif" font-size="13" text-anchor="middle">
                 <text x="90" y="266">Mon</text><text x="160" y="266">Tue</text><text x="230" y="266">Wed</text><text x="300" y="266">Thu</text><text x="370" y="266">Fri</text><text x="440" y="266">Sat</text><text x="510" y="266">Sun</text>
               </g>
@@ -237,7 +241,7 @@
       <div class="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-12">
         <div class="lg:col-span-4">
           <div class="lg:sticky lg:top-28">
-            <h2 id="path-title" class="text-title font-bold">The path so far</h2>
+            <h2 id="path-title" class="h-line text-title font-bold" data-reveal>The path so far</h2>
             <p class="mt-4 text-lede text-muted">Three things I’ve stuck with, and the grade I’d honestly give each one.</p>
             <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
               <dt class="font-bold">A</dt><dd class="text-muted">Couldn’t be better</dd>
@@ -249,7 +253,7 @@
 
         <ul class="divide-y divide-line lg:col-span-8" role="list">
           <!-- UX at Laurier -->
-          <li class="grid grid-cols-[auto_1fr] gap-x-6 py-10 first:pt-0 sm:gap-x-8">
+          <li data-reveal class="grid grid-cols-[auto_1fr] gap-x-6 py-10 first:pt-0 sm:gap-x-8">
             <div class="col-start-2 row-start-1">
               <h3 class="text-2xl font-bold tracking-tight">Studying UX at Laurier</h3>
               <p class="mt-1 text-sm text-muted">Since starting my program</p>
@@ -266,13 +270,13 @@
               </details>
             </div>
             <p class="col-start-1 row-start-1" data-spec="Grades from Assignment 2, kept honest.">
-              <span class="grade bg-soft text-ink" aria-hidden="true">B</span>
+              <span class="stamp grade bg-soft text-ink" aria-hidden="true">B</span>
               <span class="sr-only">Grade B: for the most part enjoyable</span>
             </p>
           </li>
 
           <!-- Investing -->
-          <li class="grid grid-cols-[auto_1fr] gap-x-6 py-10 sm:gap-x-8">
+          <li data-reveal class="grid grid-cols-[auto_1fr] gap-x-6 py-10 sm:gap-x-8">
             <div class="col-start-2 row-start-1">
               <h3 class="text-2xl font-bold tracking-tight">Teaching myself to invest</h3>
               <p class="mt-1 text-sm text-muted">The past couple of years, still going</p>
@@ -289,13 +293,13 @@
               </details>
             </div>
             <p class="col-start-1 row-start-1">
-              <span class="grade bg-soft text-ink" aria-hidden="true">B</span>
+              <span class="stamp grade bg-soft text-ink" aria-hidden="true">B</span>
               <span class="sr-only">Grade B: for the most part enjoyable</span>
             </p>
           </li>
 
           <!-- Gym -->
-          <li class="grid grid-cols-[auto_1fr] gap-x-6 py-10 last:pb-0 sm:gap-x-8">
+          <li data-reveal class="grid grid-cols-[auto_1fr] gap-x-6 py-10 last:pb-0 sm:gap-x-8">
             <div class="col-start-2 row-start-1">
               <h3 class="text-2xl font-bold tracking-tight">Training at the gym</h3>
               <p class="mt-1 text-sm text-muted">Most mornings, ongoing</p>
@@ -312,7 +316,7 @@
               </details>
             </div>
             <p class="col-start-1 row-start-1">
-              <span class="grade bg-accent text-on-accent" aria-hidden="true">A</span>
+              <span class="stamp grade bg-accent text-on-accent" aria-hidden="true">A</span>
               <span class="sr-only">Grade A: couldn’t be better</span>
             </p>
           </li>
@@ -323,7 +327,7 @@
     <!-- ============ Goals (Assignment 1) ============ -->
     <section id="goals" aria-labelledby="goals-title" class="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
       <div class="max-w-2xl">
-        <h2 id="goals-title" class="text-title font-bold"
+        <h2 id="goals-title" class="h-line text-title font-bold" data-reveal
             data-spec="Goals from Assignment 1, written for a coffee with a classmate five years from now.">Five years from now</h2>
         <p class="mt-4 text-lede text-muted">Picture running into a classmate at an airport in 2031. We have time for one coffee. This is what I want to be able to tell them.</p>
       </div>
@@ -373,9 +377,9 @@
     </section>
 
     <!-- ============ Contact ============ -->
-    <section id="contact" aria-labelledby="contact-title" class="bg-accent text-on-accent">
+    <section id="contact" aria-labelledby="contact-title" class="overflow-x-clip bg-accent text-on-accent">
       <div class="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-        <h2 id="contact-title" class="text-display font-extrabold">Let’s talk.</h2>
+        <h2 id="contact-title" class="text-display font-extrabold will-change-transform" data-spec="Slides in with your scroll, not on a timer. Every scroll effect switches off if your system asks for reduced motion.">Let’s talk.</h2>
         <p class="mt-6 max-w-[52ch] text-lede">Questions about a project, or a service that frustrates you? Email me, or send a message through my contact form.</p>
         <p class="mt-10">
           <a href="mailto:nguy6080@mylaurier.ca"
