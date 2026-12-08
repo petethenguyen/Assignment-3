@@ -2,6 +2,9 @@
   Peter Nguyen portfolio — Tailwind CSS v4 source.
   Build:  npm run build   (writes assets/site.css)
   Watch:  npm run dev
+
+  Visual direction (from my Lab 7 vision): one cobalt blue, white comic-style
+  panels, blue line drawings, a profile sidebar and a step-by-step nav.
 */
 @import "tailwindcss";
 
@@ -23,83 +26,91 @@
 }
 
 /* ---------------------------------------------------------------
-   Colour tokens: "Mekong" palette
-   Paddy green from the rice fields of western Vietnam,
-   blueprint cobalt for the backstage view.
+   Colour tokens: "Blueprint" palette
+   Light: cobalt page, white panels, cobalt line art.
+   Dark: night-blue page, deep panels, pale blue line art.
+   Redline red is only used for the backstage design notes.
 ---------------------------------------------------------------- */
 :root {
   color-scheme: light;
-  --paper: #f3f6f1;   /* rice paper */
-  --surface: #ffffff;
-  --soft: #e4ede5;    /* young rice */
-  --ink: #13201a;     /* river mud */
-  --muted: #4b5b51;
-  --line: #c6d2c8;
-  --accent: #1c6b43;  /* paddy */
-  --on-accent: #ffffff;
-  --bp: #2450d6;      /* blueprint cobalt */
-  --bp-soft: rgb(36 80 214 / 0.07);
+  --page: #2951cd;          /* cobalt, sampled from the Lab 7 vision */
+  --panel: #ffffff;
+  --soft: #eef3ff;
+  --line: #2951cd;          /* line art and headings on panels */
+  --ink: #142a73;           /* body text on panels */
+  --muted: #4a5fa8;
+  --on-page: #ffffff;
+  --on-page-muted: #dce6ff; /* lighter than the vision's labels so it passes WCAG AA */
+  --on-line: #ffffff;
+  --mark: #c8322b;          /* redline */
+  --on-mark: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0f1e17;
-    --surface: #15281f;
-    --soft: #1b3227;
-    --ink: #e8f0e9;
-    --muted: #a6b8ac;
-    --line: #2c4537;
-    --accent: #8fd4a8;
-    --on-accent: #0f1e17;
-    --bp: #86b4ff;
-    --bp-soft: rgb(134 180 255 / 0.09);
+    --page: #0b1a47;
+    --panel: #12245e;
+    --soft: #1a2f72;
+    --line: #8db0ff;
+    --ink: #e7edff;
+    --muted: #afc0ee;
+    --on-page: #e7edff;
+    --on-page-muted: #afc0ee;
+    --on-line: #0b1a47;
+    --mark: #ff8a80;
+    --on-mark: #0b1a47;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0f1e17;
-  --surface: #15281f;
-  --soft: #1b3227;
-  --ink: #e8f0e9;
-  --muted: #a6b8ac;
-  --line: #2c4537;
-  --accent: #8fd4a8;
-  --on-accent: #0f1e17;
-  --bp: #86b4ff;
-  --bp-soft: rgb(134 180 255 / 0.09);
+  --page: #0b1a47;
+  --panel: #12245e;
+  --soft: #1a2f72;
+  --line: #8db0ff;
+  --ink: #e7edff;
+  --muted: #afc0ee;
+  --on-page: #e7edff;
+  --on-page-muted: #afc0ee;
+  --on-line: #0b1a47;
+  --mark: #ff8a80;
+  --on-mark: #0b1a47;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-surface: var(--surface);
+  --color-page: var(--page);
+  --color-panel: var(--panel);
   --color-soft: var(--soft);
+  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-bp: var(--bp);
-  --color-bp-soft: var(--bp-soft);
+  --color-on-page: var(--on-page);
+  --color-on-page-muted: var(--on-page-muted);
+  --color-on-line: var(--on-line);
+  --color-mark: var(--mark);
+  --color-on-mark: var(--on-mark);
 }
 
 @theme {
-  /* Both typefaces are made in Vietnam:
-     Be Vietnam Pro (Lâm Bảo, Tony Le, ViệtAnh Nguyễn) and
-     Xanh Mono (Yellow Type Foundry). */
-  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Xanh Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Serif for the name, headings and reading text; mono for labels;
+     a hand-drawn face for small notes on the drawings. */
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-hand: "Gaegu", "Comic Sans MS", cursive;
 
-  /* Type scale: 4:3 ratio, from 16px body */
-  --text-display: clamp(2.5rem, 1.2rem + 5.2vw, 5.25rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
-  --text-title: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.02em;
-  --text-lede: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
-  --text-lede--line-height: 1.6;
+  --text-name: clamp(3rem, 2.4rem + 2vw, 4rem);
+  --text-name--line-height: 0.95;
+  --text-hero: clamp(2rem, 1.3rem + 2.4vw, 3.4rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.015em;
+  --text-display: clamp(3rem, 1.8rem + 5vw, 6rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2.2rem, 1.6rem + 2vw, 3.25rem);
+  --text-title--line-height: 1.05;
+  --text-lede: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  --text-lede--line-height: 1.55;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -109,22 +120,23 @@
 ---------------------------------------------------------------- */
 @layer base {
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    font-feature-settings: "ss01";
+    @apply bg-page font-serif text-on-page antialiased;
+    font-size: 1.0625rem;
+    font-optical-sizing: auto;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--line);
+    color: var(--on-line);
   }
   :focus-visible {
-    outline: 3px solid var(--bp);
+    outline: 3px solid var(--mark);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -134,33 +146,59 @@
    Components
 ---------------------------------------------------------------- */
 @layer components {
+  /* White comic-style panel */
+  .panel {
+    @apply relative rounded-xl bg-panel p-6 text-ink sm:p-8;
+  }
+  .panel-num {
+    @apply inline-flex h-7 min-w-7 items-center justify-center rounded-full border-2 border-line px-2 font-mono text-xs font-bold text-line;
+  }
+
+  .section-title {
+    @apply font-serif text-title font-normal text-on-page;
+  }
+
   .btn {
-    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-[0.95rem] font-semibold transition-colors duration-200;
+    @apply inline-flex items-center gap-2 rounded-md border-2 px-4 py-2.5 font-mono text-[0.8125rem] font-bold tracking-[0.06em] uppercase transition-colors duration-200;
   }
-  .btn-primary {
-    @apply bg-accent text-on-accent hover:bg-ink hover:text-paper;
+  .btn-solid {
+    @apply border-line bg-line text-on-line hover:border-ink hover:bg-ink hover:text-panel;
   }
-  .btn-quiet {
-    @apply text-ink ring-1 ring-line ring-inset hover:bg-soft;
+  .btn-line {
+    @apply border-line text-line hover:bg-soft;
   }
-
-  /* Line of visibility (hero) */
-  .lov-line {
-    stroke-dasharray: 10 8;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .lov-draw {
-      animation: lov-draw 1.4s var(--ease-out-soft) 0.25s both;
-    }
-  }
-  @keyframes lov-draw {
-    from { clip-path: inset(0 100% 0 0); }
-    to   { clip-path: inset(0 0 0 0); }
+  .btn-page {
+    @apply border-on-page text-on-page hover:bg-on-page hover:text-page;
   }
 
-  /* Grade letter on the "path" report card */
+  /* Step-by-step nav */
+  .step {
+    @apply flex flex-col items-center gap-1 rounded-md px-1 pt-2 pb-1.5 font-mono text-[0.75rem] lowercase text-on-page-muted transition-colors hover:text-on-page sm:text-[0.8125rem];
+  }
+  .step .dot {
+    @apply relative z-10 block size-[18px] rounded-full border-2 border-on-page bg-page transition-[background-color,box-shadow] duration-300;
+  }
+  .step[data-reached] .dot {
+    @apply bg-on-page;
+  }
+  .step[aria-current="true"] {
+    @apply font-bold text-on-page;
+  }
+  .step[aria-current="true"] .dot {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--on-page) 28%, transparent);
+  }
+
+  /* Report-card grades, drawn like rubber stamps */
   .grade {
-    @apply grid size-16 place-items-center rounded-2xl text-3xl font-extrabold sm:size-20 sm:text-4xl;
+    @apply grid size-16 place-items-center rounded-full font-serif text-3xl font-semibold sm:size-20 sm:text-4xl;
+  }
+  .grade-a {
+    @apply bg-line text-on-line;
+    box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--line);
+  }
+  .grade-b {
+    @apply border-2 border-line text-line;
+    box-shadow: inset 0 0 0 3px var(--panel), inset 0 0 0 5px var(--line);
   }
 
   details > summary { list-style: none; }
@@ -170,8 +208,8 @@
 
 /* ---------------------------------------------------------------
    Backstage mode
-   Toggled by the "Go backstage" button. Reveals the grid, specs
-   and live accessibility checks behind the page.
+   Toggled by the "Go backstage" button. Reveals a redline grid,
+   numbered design notes and live accessibility checks.
 ---------------------------------------------------------------- */
 .bp-grid { display: none; }
 
@@ -179,19 +217,12 @@
   display: block;
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 15;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, var(--bp-soft) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--bp-soft) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--mark) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--mark) 16%, transparent) 1px, transparent 1px);
   background-size: 24px 24px;
-}
-[data-backstage] .bp-grid .bp-cols {
-  height: 100%;
-}
-[data-backstage] .bp-grid .bp-cols > span {
-  background: color-mix(in oklab, var(--bp) 5%, transparent);
-  border-inline: 1px dashed color-mix(in oklab, var(--bp) 35%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-backstage] .bp-grid {
@@ -204,7 +235,7 @@
 }
 
 [data-backstage] [data-spec] {
-  outline: 1.5px dashed var(--bp);
+  outline: 2px dashed var(--mark);
   outline-offset: 6px;
 }
 [data-backstage] [data-spec].is-flashing {
@@ -240,14 +271,14 @@
   height: 1.5rem;
   padding: 0 0.6rem 0 0.15rem;
   border-radius: 999px;
-  background: var(--bp);
-  color: var(--paper);
+  background: var(--mark);
+  color: var(--on-mark);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
-  box-shadow: 0 0 0 3px var(--paper);
+  box-shadow: 0 0 0 3px var(--panel);
 }
 .bp-marker .bp-num {
   display: grid;
@@ -255,11 +286,10 @@
   width: 1.2rem;
   height: 1.2rem;
   border-radius: 999px;
-  background: var(--paper);
-  color: var(--bp);
-  font-family: var(--font-sans);
+  background: var(--on-mark);
+  color: var(--mark);
+  font-weight: 700;
   font-size: 0.6875rem;
-  font-weight: 800;
 }
 @media (prefers-reduced-motion: no-preference) {
   .bp-marker {
@@ -274,7 +304,7 @@
 
 /* ---------------------------------------------------------------
    Scroll effects
-   Lines draw themselves as you scroll, like a blueprint being sketched.
+   Line drawings sketch themselves as you scroll.
    Text is never hidden; only lines, shapes and grade stamps animate.
    Everything here is skipped when the system asks for reduced motion,
    and when JavaScript is off (no .js class), so nothing stays hidden.
@@ -284,7 +314,7 @@
   display: block;
   width: 4.5rem;
   margin-top: 0.9rem;
-  border-top: 3px dashed var(--bp);
+  border-top: 3px dashed currentColor;
   transform-origin: left center;
 }
 
@@ -331,7 +361,7 @@
     transition-delay: calc(var(--d, 0) * 1ms);
   }
 
-  /* The MapleSky plane flies from Toronto towards Vancouver */
+  /* The plane flies from Toronto towards Vancouver */
   .js [data-reveal] .fly {
     opacity: 0;
     transform: translateX(-110px);
