@@ -6,82 +6,134 @@
     <title>Contact | Peter Nguyen</title>
     <meta name="description" content="Send Peter Nguyen a message.">
     <meta name="color-scheme" content="light dark">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c6b43'/%3E%3Cpath d='M8 40h48' stroke='%23f3f6f1' stroke-width='3' stroke-dasharray='6 5'/%3E%3Ctext x='32' y='33' text-anchor='middle' font-family='Arial' font-weight='700' font-size='24' fill='%23f3f6f1'%3EPN%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#2951cd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1a47" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232951cd'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia' font-size='20' fill='%232951cd'%3EPN%3C/text%3E%3C/svg%3E">
 
     <!-- Contact form built with Bootstrap 4.5.3 and FormBucket -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" crossorigin="anonymous" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Newsreader:opsz,wght@6..72,300..600&family=Space+Mono:wght@400;700&display=swap">
 
     <style>
-        /* Same colours as the portfolio, light and dark from the browser setting */
+        /* Same blueprint colours as the portfolio, light and dark from the browser setting */
         :root {
-            --paper: #f3f6f1;
-            --surface: #ffffff;
-            --frame: #e4ede5;
-            --ink: #13201a;
-            --muted: #4b5b51;
-            --line: #a9b8ad;
-            --accent: #1c6b43;
-            --accent-hover: #13201a;
-            --on-accent: #ffffff;
-            --focus: rgba(28, 107, 67, 0.3);
+            --page: #2951cd;
+            --panel: #ffffff;
+            --soft: #eef3ff;
+            --line: #2951cd;
+            --ink: #142a73;
+            --muted: #4a5fa8;
+            --on-page: #ffffff;
+            --on-page-muted: #dce6ff;
+            --on-line: #ffffff;
+            --mark: #c8322b;
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --paper: #0f1e17;
-                --surface: #15281f;
-                --frame: #1b3227;
-                --ink: #e8f0e9;
-                --muted: #a6b8ac;
-                --line: #4a6656;
-                --accent: #8fd4a8;
-                --accent-hover: #e8f0e9;
-                --on-accent: #0f1e17;
-                --focus: rgba(143, 212, 168, 0.35);
+                --page: #0b1a47;
+                --panel: #12245e;
+                --soft: #1a2f72;
+                --line: #8db0ff;
+                --ink: #e7edff;
+                --muted: #afc0ee;
+                --on-page: #e7edff;
+                --on-page-muted: #afc0ee;
+                --on-line: #0b1a47;
+                --mark: #ff8a80;
             }
         }
 
         body {
-            background: var(--paper);
-            color: var(--ink);
-            font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: var(--page);
+            color: var(--on-page);
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 1.0625rem;
         }
-        a {
-            color: var(--accent);
-            text-decoration: underline;
+        :focus-visible {
+            outline: 3px solid var(--mark);
+            outline-offset: 3px;
         }
-        a:hover {
-            color: var(--ink);
+        .mono {
+            font-family: "Space Mono", ui-monospace, Menlo, monospace;
         }
 
+        /* Step-by-step nav, same as the portfolio */
         .site-header {
-            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--page);
+            border-bottom: 1px solid color-mix(in oklab, var(--on-page) 20%, transparent);
         }
-        .site-header .brand {
-            color: var(--ink);
-            font-weight: 800;
+        .stepper {
+            position: relative;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 4.5rem 0 0.75rem;
+        }
+        .stepper .track {
+            position: absolute;
+            top: 1rem;
+            left: calc(0.75rem + (100% - 5.25rem) * 0.1);
+            right: calc(4.5rem + (100% - 5.25rem) * 0.1);
+            height: 2px;
+            background: var(--on-page);
+        }
+        .stepper ul {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .stepper li {
+            display: flex;
+            justify-content: center;
+        }
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 0.25rem 0.4rem;
+            font-family: "Space Mono", ui-monospace, Menlo, monospace;
+            font-size: 0.8125rem;
+            color: var(--on-page-muted);
             text-decoration: none;
         }
-        .site-header .nav-link {
-            color: var(--muted);
+        .step:hover {
+            color: var(--on-page);
             text-decoration: none;
         }
-        .site-header .nav-link:hover,
-        .site-header .nav-link[aria-current="page"] {
-            color: var(--ink);
+        .step .dot {
+            position: relative;
+            z-index: 1;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--on-page);
+            border-radius: 999px;
+            background: var(--on-page);
         }
-        .site-header .nav-link[aria-current="page"] {
-            font-weight: 600;
+        .step[aria-current="page"] {
+            color: var(--on-page);
+            font-weight: 700;
+        }
+        .step[aria-current="page"] .dot {
+            box-shadow: 0 0 0 4px color-mix(in oklab, var(--on-page) 28%, transparent);
         }
 
+        /* Form panel */
         .form-box {
-            max-width: 500px;
+            max-width: 540px;
             margin: auto;
             padding: 50px;
-            background: var(--surface);
-            border: 10px solid var(--frame);
+            background: var(--panel);
+            color: var(--ink);
+            border: 10px solid var(--soft);
+            border-radius: 14px;
         }
         @media (max-width: 575px) {
             .form-box {
@@ -89,56 +141,81 @@
             }
         }
         .form-box h1 {
-            font-weight: 800;
-            letter-spacing: -0.02em;
+            font-family: "Newsreader", Georgia, serif;
+            font-weight: 400;
+            font-size: 3rem;
+            letter-spacing: -0.015em;
+            color: var(--line);
+        }
+        .form-box a {
+            color: var(--line);
+            text-decoration: underline;
         }
         .form-box .hint {
             color: var(--muted);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
-
+        .form-box .note {
+            font-family: "Gaegu", cursive;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--line);
+        }
+        .form-box label {
+            font-family: "Space Mono", ui-monospace, Menlo, monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--line);
+        }
         .form-control,
         .form-control:focus {
-            background: var(--surface);
+            background: var(--panel);
             color: var(--ink);
         }
         .form-control {
-            border-color: var(--line);
+            border: 2px solid var(--line);
+            border-radius: 6px;
         }
         .form-control:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 0.2rem var(--focus);
+            border-color: var(--line);
+            box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--line) 30%, transparent);
         }
-
         .btn-primary,
         .btn-primary:not(:disabled):not(.disabled):active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--on-accent);
-            font-weight: 600;
+            background: var(--line);
+            border: 2px solid var(--line);
+            color: var(--on-line);
+            font-family: "Space Mono", ui-monospace, Menlo, monospace;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.1rem;
         }
         .btn-primary:hover,
         .btn-primary:focus {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
-            color: var(--paper);
-            box-shadow: 0 0 0 0.2rem var(--focus);
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--panel);
+            box-shadow: none;
         }
 
-        .site-footer {
-            color: var(--muted);
+        .site-footer a {
+            color: var(--on-page);
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <header class="site-header">
-        <nav aria-label="Primary" class="container d-flex flex-wrap align-items-center py-3">
-            <a class="brand mr-auto" href="index.html">Peter Nguyen</a>
-            <ul class="nav">
-                <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#path">Path</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#goals">Goals</a></li>
-                <li class="nav-item"><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
+        <nav aria-label="Primary" class="stepper">
+            <div class="track" aria-hidden="true"></div>
+            <ul>
+                <li><a class="step" href="index.html#top"><span class="dot" aria-hidden="true"></span>home</a></li>
+                <li><a class="step" href="index.html#work"><span class="dot" aria-hidden="true"></span>work</a></li>
+                <li><a class="step" href="index.html#path"><span class="dot" aria-hidden="true"></span>path</a></li>
+                <li><a class="step" href="index.html#goals"><span class="dot" aria-hidden="true"></span>goals</a></li>
+                <li><a class="step" href="contact.html" aria-current="page"><span class="dot" aria-hidden="true"></span>contact</a></li>
             </ul>
         </nav>
     </header>
@@ -149,7 +226,7 @@
                 <h1 id="contact-title">Contact Me!</h1>
                 <p>Using <a href="https://getbootstrap.com">Bootstrap</a> and <a
                         href="https://www.formbucket.com">FormBucket</a></p>
-                <p class="hint">All fields are required.</p>
+                <p class="hint mono">All fields are required.</p>
                 <form action="https://api.formbucket.com/f/c2K3QTQ" method="post">
                     <div class="form-group">
                         <label for="name">First and Last Name</label>
@@ -169,11 +246,12 @@
                     </div>
                     <input class="btn btn-primary" type="submit" value="Submit" />
                 </form>
+                <p class="note mt-4 mb-0">Thanks for stopping by!</p>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer pb-5 text-center">
+    <footer class="site-footer pb-5 text-center mono">
         <p class="mb-0"><a href="index.html">Back to my portfolio</a></p>
     </footer>
 </body>

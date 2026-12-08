@@ -11,6 +11,8 @@ A one-page portfolio built on my earlier work:
 
 I study service design, where a *service blueprint* splits what customers see (frontstage)
 from the work behind it (backstage) with a **line of visibility**. This site uses the same idea.
-The hero fills your first screen and the dashed line of visibility sits exactly at the fold.
+The airport drawing at the top shows a dashed line of visibility, and the **Go backstage** button reveals what's behind this page itself.
+
+The look follows my Lab 7 vision: one cobalt blue, white comic-style panels, line drawings, a profile sidebar and a step-by-step nav. It is built with a Tailwind CSS theme that switches between light and dark from your browser setting.
 
 

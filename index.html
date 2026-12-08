@@ -6,9 +6,9 @@
   <title>Peter Nguyen | UX and service design</title>
   <meta name="description" content="Portfolio of Peter Nguyen, a UX and service design student at Wilfrid Laurier University in Brantford, Ontario.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f6f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1e17" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c6b43'/%3E%3Cpath d='M8 40h48' stroke='%23f3f6f1' stroke-width='3' stroke-dasharray='6 5'/%3E%3Ctext x='32' y='33' text-anchor='middle' font-family='Arial' font-weight='700' font-size='24' fill='%23f3f6f1'%3EPN%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#2951cd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1a47" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232951cd'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia' font-size='20' fill='%232951cd'%3EPN%3C/text%3E%3C/svg%3E">
 
   <!-- Set the theme from the browser preference before first paint -->
   <script>
@@ -19,33 +19,33 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Xanh+Mono&display=swap">
-  <link rel="stylesheet" href="assets/site.css?v=2026-12-08b">
-  <script src="assets/main.js?v=2026-12-08b" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/site.css?v=2026-12-08c">
+  <script src="assets/main.js?v=2026-12-08c" defer></script>
 </head>
 
 <body class="min-h-dvh">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-panel focus:px-5 focus:py-3 focus:font-mono focus:text-line">Skip to content</a>
 
-  <!-- ============ Header and navigation ============ -->
-  <header class="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-md">
-    <div id="scroll-progress" class="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-bp" style="transform: scaleX(0)" aria-hidden="true"></div>
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-6 py-3 sm:px-10">
-      <a href="#top" class="mr-auto rounded-md py-2 text-lg font-bold tracking-tight">Peter Nguyen</a>
-
-      <nav aria-label="Primary" class="order-last -mx-3 w-[calc(100%+1.5rem)] sm:order-none sm:mx-0 sm:w-auto"
-           data-spec="Links jump to named sections on this page. The one you're reading gets aria-current as you scroll."
+  <!-- ============ Step-by-step navigation ============ -->
+  <header data-pin class="sticky top-0 z-30 border-b border-on-page/20 bg-page/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1320px] items-center gap-3 px-3 sm:gap-6 sm:px-6">
+      <nav aria-label="Primary" class="relative flex-1"
+           data-spec="Step-by-step nav from my Lab 7 vision. Each dot fills in as you reach its section, and aria-current marks where you are."
            data-spec-pos="below">
-        <ul class="flex gap-1 overflow-x-auto pb-1 sm:pb-0">
-          <li><a href="#work" class="navlink block rounded-full px-3 py-2 text-[0.95rem] font-medium text-muted transition-colors hover:text-ink aria-[current=true]:bg-soft aria-[current=true]:text-ink">Work</a></li>
-          <li><a href="#path" class="navlink block rounded-full px-3 py-2 text-[0.95rem] font-medium text-muted transition-colors hover:text-ink aria-[current=true]:bg-soft aria-[current=true]:text-ink">Path</a></li>
-          <li><a href="#goals" class="navlink block rounded-full px-3 py-2 text-[0.95rem] font-medium text-muted transition-colors hover:text-ink aria-[current=true]:bg-soft aria-[current=true]:text-ink">Goals</a></li>
-          <li><a href="#contact" class="navlink block rounded-full px-3 py-2 text-[0.95rem] font-medium text-muted transition-colors hover:text-ink aria-[current=true]:bg-soft aria-[current=true]:text-ink">Contact</a></li>
+        <div class="pointer-events-none absolute inset-x-[10%] top-4 h-0.5 bg-on-page/30" aria-hidden="true"></div>
+        <div id="scroll-progress" class="pointer-events-none absolute inset-x-[10%] top-4 h-0.5 origin-left bg-on-page" style="transform: scaleX(0)" aria-hidden="true"></div>
+        <ul class="relative grid grid-cols-5" role="list">
+          <li class="flex justify-center"><a href="#top" class="navlink step"><span class="dot" aria-hidden="true"></span>home</a></li>
+          <li class="flex justify-center"><a href="#work" class="navlink step"><span class="dot" aria-hidden="true"></span>work</a></li>
+          <li class="flex justify-center"><a href="#path" class="navlink step"><span class="dot" aria-hidden="true"></span>path</a></li>
+          <li class="flex justify-center"><a href="#goals" class="navlink step"><span class="dot" aria-hidden="true"></span>goals</a></li>
+          <li class="flex justify-center"><a href="#contact" class="navlink step"><span class="dot" aria-hidden="true"></span>contact</a></li>
         </ul>
       </nav>
 
       <button id="theme-toggle" type="button"
-              class="grid size-11 place-items-center rounded-full text-ink ring-1 ring-line ring-inset transition-colors hover:bg-soft"
+              class="grid size-11 shrink-0 place-items-center rounded-full text-on-page ring-2 ring-on-page/50 ring-inset transition-colors hover:bg-on-page hover:text-page"
               aria-label="Switch to dark theme"
               data-spec="Starts from your browser's light or dark setting. This button only changes it for this visit."
               data-spec-pos="below right">
@@ -57,209 +57,331 @@
     </div>
   </header>
 
-  <main id="main" tabindex="-1" class="relative z-10 outline-none">
+  <main id="main" tabindex="-1" class="relative z-10 mx-auto grid max-w-[1320px] gap-5 px-3 pt-5 pb-5 outline-none sm:px-6 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-6">
 
-    <!-- ============ Hero: everything above the line of visibility ============ -->
-    <div class="flex flex-col sm:min-h-[calc(100svh-4.3rem)]">
-    <section id="top" aria-labelledby="hero-title" class="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pt-16 pb-16 sm:px-10 sm:pt-12 sm:pb-12">
-      <p class="text-base text-muted sm:text-lg">UX and service design student at Wilfrid Laurier University, Brantford, Ontario</p>
-      <h1 id="hero-title" class="mt-6 max-w-[17ch] text-display font-extrabold text-balance"
-          data-spec="One typeface, made in Vietnam, set heavy and tight so the promise reads as a single shape.">
-        I design the parts of a service you see, and the parts you don’t.
-      </h1>
-      <p class="mt-8 max-w-[58ch] text-lede text-muted"
-         data-spec="Line length capped near 60 characters so it stays easy to read.">
-        I’m Peter Nguyen, and I’m curious about how services really run. At Laurier, I’m learning to design them on purpose, from the screen a customer taps to the work behind it that nobody sees.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href="#work" class="btn btn-primary"
-           data-spec="Paddy green is saved for actions, so the next step is always obvious.">See my work</a>
-        <a href="#contact" class="btn btn-quiet">Get in touch</a>
+    <!-- ============ Profile sidebar ============ -->
+    <div data-pin class="flex flex-col gap-5 px-1 lg:sticky lg:top-[5.25rem] lg:h-[calc(100dvh-6.5rem)] lg:self-start lg:overflow-y-auto">
+      <div class="flex items-center gap-4 lg:block">
+        <svg class="size-20 shrink-0 lg:size-24" viewBox="0 0 64 64" role="img" aria-label="Line drawing avatar of Peter">
+          <circle cx="32" cy="32" r="31" class="fill-panel"/>
+          <clipPath id="avatar-clip"><circle cx="32" cy="32" r="30"/></clipPath>
+          <g clip-path="url(#avatar-clip)" class="stroke-line" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 66c1-12 11-18 23-18s22 6 23 18" class="fill-panel"/>
+            <path d="M25 48l7 7 7-7" fill="none"/>
+            <path d="M28 40v7M36 40v7" fill="none"/>
+            <ellipse cx="32" cy="29" rx="11" ry="12.5" class="fill-panel"/>
+            <path d="M20.5 29c-1.5-10 4.5-15.5 12-15.5S45 19 43.5 29c-2.5-4.5-6-6.5-11-6.5-3 0-6 1.5-8 4.5-1 1.5-2.5 2-4 2Z" class="fill-line"/>
+            <circle cx="28" cy="31" r="1.2" class="fill-line" stroke="none"/>
+            <circle cx="36" cy="31" r="1.2" class="fill-line" stroke="none"/>
+            <path d="M29 35.5q3 2.5 6 0" fill="none"/>
+          </g>
+        </svg>
+        <h1 class="font-serif text-name font-light lg:mt-5"
+            data-spec="Serif name in a light weight, like the Lab 7 vision, so it reads like a signature.">Peter<br>Nguyen.</h1>
       </div>
-    </section>
 
-    <!-- Line of visibility + signature button -->
-    <div class="mx-auto w-full max-w-6xl px-6 pb-8 sm:px-10">
-      <div class="flex items-center gap-4">
-        <div class="lov-draw h-0 flex-1 border-t-2 border-dashed border-bp" aria-hidden="true"
-             data-spec="Borrowed from service blueprints. Guests see everything above this line, so it sits exactly where your first screen ends." data-spec-short="the fold"></div>
+      <p class="font-mono text-sm leading-relaxed text-on-page">“Good service is designed on both sides of the counter.”</p>
+
+      <dl class="grid grid-cols-2 gap-4 font-mono text-sm lg:grid-cols-1">
+        <div><dt class="font-bold">@LAURIER</dt><dd class="mt-1 text-on-page-muted">UX &amp; Service Design</dd></div>
+        <div><dt class="font-bold">based in</dt><dd class="mt-1 text-on-page-muted">Brantford, Ontario</dd></div>
+      </dl>
+
+      <svg class="hidden w-full max-w-[15rem] lg:block" viewBox="0 0 220 74" aria-hidden="true">
+        <g class="stroke-on-page" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 70h212"/>
+          <path d="M14 70V40h22v30M18 48h4M28 48h4M18 56h4M28 56h4"/>
+          <path d="M42 70V26h18v44M46 34h3M53 34h3M46 42h3M53 42h3M46 50h3M53 50h3"/>
+          <path d="M66 70V46l12-8 12 8v24M74 70v-10h8v10"/>
+          <path d="M96 70V34h26v36M101 42h5M112 42h5M101 52h5M112 52h5"/>
+          <path d="M128 70V52h20v18M148 58h14v12"/>
+          <path d="M170 70V44h4v-6h4v6h4v26"/>
+          <path d="M190 70c0-8 3-12 8-12s8 4 8 12M198 58v-6"/>
+          <path d="M96 22c26-14 54-16 84-10" stroke-dasharray="3 4"/>
+          <path d="M190 12l14-3-3 5zM193 11l-6-6M196 10l2 7" class="fill-page"/>
+        </g>
+      </svg>
+
+      <div class="lg:mt-auto">
         <button id="backstage-toggle" type="button" aria-expanded="false" aria-controls="backstage-panel" aria-describedby="backstage-hint"
-                class="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-bp px-5 py-3 text-[0.95rem] font-semibold text-paper shadow-[0_0_0_6px_var(--bp-soft)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0">
-          <svg class="size-5 transition-transform duration-300 group-aria-expanded:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M8 7l4-4 4 4" class="group-aria-expanded:opacity-0"/><path d="M8 17l4 4 4-4"/></svg>
+                class="btn btn-page w-full justify-center">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18" stroke-dasharray="3 3"/><path d="M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>
           <span id="backstage-label">Go backstage</span>
         </button>
-      </div>
-      <div class="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-sm text-muted">
-        <span>Line of visibility</span>
-        <span id="backstage-hint">See the design decisions and live accessibility checks behind this page</span>
+        <p id="backstage-hint" class="mt-2 font-mono text-xs leading-relaxed text-on-page-muted">See the design notes and live accessibility checks behind this page.</p>
       </div>
     </div>
-    </div>
 
-    <!-- ============ Work ============ -->
-    <section id="work" aria-labelledby="work-title" class="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-      <div class="max-w-2xl">
-        <h2 id="work-title" class="h-line text-title font-bold" data-reveal
-            data-spec="Generous space between projects so each one gets a full read.">Selected work</h2>
-        <p class="mt-4 text-lede text-muted">Research and design projects from my UX program at Laurier.</p>
-      </div>
+    <!-- ============ Content panels ============ -->
+    <div class="min-w-0">
 
-      <div class="mt-16 space-y-24 sm:space-y-32">
-
-        <!-- Project 1 -->
-        <article id="work-blueprint" aria-labelledby="p1-title" class="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-          <figure data-reveal class="rounded-3xl bg-soft p-5 sm:p-8 md:col-span-7"
-                  data-spec="Inline SVG drawn with theme colours, so every illustration recolours itself in dark mode.">
-            <svg viewBox="0 0 560 340" class="h-auto w-full" role="img" aria-labelledby="p1-svg-title">
-              <title id="p1-svg-title">Illustration of a restaurant service blueprint: four lanes for guest actions, frontstage staff, backstage kitchen and support systems, split by a dashed line of visibility.</title>
-              <g class="fill-muted" font-family="Be Vietnam Pro, sans-serif" font-size="12" font-weight="500">
-                <text x="16" y="44">Guest</text>
-                <text x="16" y="118">Frontstage</text>
-                <text x="16" y="212">Backstage</text>
-                <text x="16" y="292">Support</text>
-              </g>
-              <g class="stroke-line" stroke-width="1">
-                <line class="grow-x" style="--d:0" x1="16" y1="78" x2="544" y2="78"/>
-                <line class="grow-x" style="--d:80" x1="16" y1="250" x2="544" y2="250"/>
-              </g>
-              <line class="grow-x stroke-bp" style="--d:160" x1="16" y1="164" x2="544" y2="164" stroke-width="2" stroke-dasharray="8 6"/>
-              <text class="pop fill-bp" style="--d:900" x="544" y="158" text-anchor="end" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="600">line of visibility</text>
-              <path class="draw stroke-muted" style="--d:450" pathLength="1" stroke-width="1.5" fill="none" d="M155 58v42M263 58v42M371 58v42M479 58v42M263 134v60M306 211h22M371 194v-60M263 228v46M479 134v140"/>
-              <g font-family="Be Vietnam Pro, sans-serif" font-size="12" text-anchor="middle">
-                <g class="pop" style="--d:120"><rect x="112" y="24" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="155" y="45" class="fill-ink">Arrive</text></g>
-                <g class="pop" style="--d:250"><rect x="220" y="24" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="263" y="45" class="fill-ink">Order</text></g>
-                <g class="pop" style="--d:380"><rect x="328" y="24" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="371" y="45" class="fill-ink">Eat</text></g>
-                <g class="pop" style="--d:510"><rect x="436" y="24" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="479" y="45" class="fill-ink">Pay</text></g>
-                <g class="pop" style="--d:210"><rect x="112" y="100" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="155" y="121" class="fill-ink">Greet, seat</text></g>
-                <g class="pop" style="--d:340"><rect x="220" y="100" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="263" y="121" class="fill-ink">Take order</text></g>
-                <g class="pop" style="--d:470"><rect x="328" y="100" width="86" height="34" rx="9" class="fill-accent" stroke-width="1.5"/><text x="371" y="121" class="fill-on-accent" font-weight="700">Serve</text></g>
-                <g class="pop" style="--d:600"><rect x="436" y="100" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="479" y="121" class="fill-ink">Bring bill</text></g>
-                <g class="pop" style="--d:430"><rect x="220" y="194" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="263" y="215" class="fill-ink">Ticket in</text></g>
-                <g class="pop" style="--d:560"><rect x="328" y="194" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="371" y="215" class="fill-ink">Cook, plate</text></g>
-                <g class="pop" style="--d:520"><rect x="220" y="274" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="263" y="295" class="fill-ink">POS</text></g>
-                <g class="pop" style="--d:780"><rect x="436" y="274" width="86" height="34" rx="9" class="fill-surface stroke-line" stroke-width="1.5"/><text x="479" y="295" class="fill-ink">Payments</text></g>
-              </g>
-            </svg>
-          </figure>
-          <div class="md:col-span-5">
-            <p class="text-sm font-medium text-muted">Service design, multi-phase course project</p>
-            <h3 id="p1-title" class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Service blueprint of a local restaurant</h3>
-            <p class="mt-4 leading-relaxed">I mapped Oriental Restaurant on Market Street in Brantford, lining up every guest action against what staff, the kitchen and the systems behind them were doing at the same moment.</p>
-            <p class="mt-3 leading-relaxed">The blueprint makes the backstage visible: everything that has to happen behind the counter for each moment a guest notices.</p>
-            <p class="mt-5 text-sm text-muted"><span class="font-semibold text-ink">Methods:</span> observation, service blueprinting, research synthesis</p>
+      <!-- Hero -->
+      <section id="top" aria-labelledby="hero-title" class="grid gap-5 md:grid-cols-5">
+        <div class="panel flex flex-col md:col-span-3">
+          <span class="panel-num self-start" aria-hidden="true">01</span>
+          <p class="mt-6 font-mono text-sm text-muted">UX and service design student, Wilfrid Laurier University</p>
+          <h2 id="hero-title" class="mt-3 font-serif text-hero font-normal text-line"
+              data-spec="The promise, set large in Newsreader so it reads as one shape.">I design the parts of a service you see, and the parts you don’t.</h2>
+          <p class="mt-5 max-w-[58ch] text-lede"
+             data-spec="Line length capped near 60 characters so it stays easy to read.">I’m Peter, and I’m curious about how services really run. At Laurier, I’m learning to design them on purpose, from the screen a customer taps to the work behind it that nobody sees.</p>
+          <div class="mt-auto flex flex-wrap gap-3 pt-8">
+            <a href="#work" class="btn btn-solid"
+               data-spec="Solid blue is saved for the main action in each panel.">See my work</a>
+            <a href="#contact" class="btn btn-line">Get in touch</a>
           </div>
-        </article>
+        </div>
 
-        <!-- Project 2 -->
-        <article id="work-maplesky" aria-labelledby="p2-title" class="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-          <figure data-reveal class="rounded-3xl bg-soft p-5 sm:p-8 md:order-last md:col-span-7">
-            <svg viewBox="0 0 560 340" class="h-auto w-full" role="img" aria-labelledby="p2-svg-title">
-              <title id="p2-svg-title">Illustration of the MapleSky Airlines booking prototype: a flight search from Toronto to Vancouver with dates, fare options and a search button.</title>
-              <rect x="40" y="16" width="480" height="308" rx="18" class="fill-surface stroke-line" stroke-width="1.5"/>
-              <path d="M40 34a18 18 0 0 1 18-18h444a18 18 0 0 1 18 18v20H40Z" class="fill-paper"/>
-              <g class="fill-line"><circle cx="62" cy="35" r="5"/><circle cx="80" cy="35" r="5"/><circle cx="98" cy="35" r="5"/></g>
-              <path d="M80 92l6 -14 4 8 6-3-2 10 8-4-3 9h-8l1 8h-4l1-8h-8l-3-9 8 4-2-10 6 3z" class="fill-accent"/>
-              <text x="112" y="96" class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="17" font-weight="700">MapleSky</text>
-              <text x="80" y="150" class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="30" font-weight="800">YYZ</text>
-              <text x="480" y="150" text-anchor="end" class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="30" font-weight="800">YVR</text>
-              <line class="grow-x stroke-muted" style="--d:150" x1="160" y1="140" x2="400" y2="140" stroke-width="1.5" stroke-dasharray="4 5"/>
-              <path class="fly fill-ink" style="--d:250" d="M292 140l-22-9-4 2 12 7-12 7 4 2z"/>
-              <text x="80" y="172" class="fill-muted" font-family="Be Vietnam Pro, sans-serif" font-size="12">Toronto</text>
-              <text x="480" y="172" text-anchor="end" class="fill-muted" font-family="Be Vietnam Pro, sans-serif" font-size="12">Vancouver</text>
-              <g class="pop" style="--d:700">
-                <g class="fill-paper stroke-line" stroke-width="1.5">
-                  <rect x="80" y="192" width="190" height="40" rx="10"/><rect x="290" y="192" width="190" height="40" rx="10"/>
+        <div class="panel md:col-span-2">
+          <span class="panel-num" aria-hidden="true">02</span>
+          <h3 class="mt-6 font-serif text-2xl font-medium text-line">What I bring to a team</h3>
+          <ul class="mt-6 space-y-6" role="list">
+            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
+              <svg class="size-9" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g class="stroke-line" stroke-width="2" stroke-linecap="round"><circle cx="15" cy="15" r="9"/><path d="M22 22l9 9"/><path d="M11 15a4 4 0 0 1 4-4"/></g></svg>
+              <div>
+                <p class="font-mono text-sm font-bold text-line">Research</p>
+                <p class="mt-1 leading-snug text-muted">User interviews, surveys, diary studies, qualitative coding, personas, usability testing</p>
+              </div>
+            </li>
+            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
+              <svg class="size-9" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g class="stroke-line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 29l2-8L24 6l6 6-15 15z"/><path d="M21 9l6 6M9 21l6 6"/></g></svg>
+              <div>
+                <p class="font-mono text-sm font-bold text-line">Design</p>
+                <p class="mt-1 leading-snug text-muted">Service blueprints, prototyping, visual design in Illustrator, Photoshop and InDesign</p>
+              </div>
+            </li>
+            <li class="grid grid-cols-[2.25rem_1fr] gap-3">
+              <svg class="size-9" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g class="stroke-line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-8 8 8 8M24 10l8 8-8 8M20 7l-4 22"/></g></svg>
+              <div>
+                <p class="font-mono text-sm font-bold text-line">Build</p>
+                <p class="mt-1 leading-snug text-muted">HTML, CSS, Tailwind CSS, Bootstrap, GitHub, and AI as a working partner</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <figure data-reveal class="panel md:col-span-5"
+                data-spec="Borrowed from service blueprints: travellers see everything above the dashed line. The baggage system below it is the backstage.">
+          <span class="panel-num" aria-hidden="true">03</span>
+          <svg viewBox="0 0 960 320" class="mt-2 h-auto w-full" role="img" aria-labelledby="hero-svg-title">
+            <title id="hero-svg-title">Line drawing of an airport check-in. Above a dashed line of visibility, a traveller with a suitcase walks up to an agent at the counter, under a departures board and next to a window with a plane. Below the line, a baggage belt carries bags through a scanner.</title>
+            <g fill="none" class="stroke-line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- floor and line of visibility -->
+              <path class="grow-x" style="--d:0" d="M20 196H940"/>
+              <path class="grow-x" style="--d:250" d="M20 224H940" stroke-dasharray="10 8"/>
+              <!-- departures board -->
+              <g class="pop" style="--d:150">
+                <rect x="60" y="52" width="200" height="96" rx="6" class="fill-panel"/>
+                <path d="M60 76H260"/>
+              </g>
+              <!-- window with plane -->
+              <g class="pop" style="--d:300">
+                <rect x="740" y="36" width="190" height="124" rx="8" class="fill-panel"/>
+                <path d="M835 36V160M740 124H930"/>
+                <path d="M858 70q8-8 18 0q6-6 12 0M868 104q6-6 13 0q5-5 10 0"/>
+              </g>
+              <g class="fly" style="--d:900">
+                <path class="fill-panel" stroke-width="1.8" transform="translate(764 54) rotate(80 24 24) scale(2)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+              </g>
+              <!-- traveller and suitcase -->
+              <g class="pop" style="--d:450">
+                <circle cx="330" cy="92" r="13" class="fill-panel"/>
+                <path d="M317 90c0-9 6-13 13-13s13 4 13 12c-6-3-12-4-18-2-3 1-5 2-8 3z" class="fill-line"/>
+                <rect x="314" y="108" width="32" height="50" rx="12" class="fill-panel"/>
+                <path d="M322 158l-2 38M338 158l2 38M346 122q12 12 16 26"/>
+                <rect x="356" y="150" width="34" height="44" rx="5" class="fill-panel"/>
+                <path d="M364 150v-10h18v10M362 196h0M384 196h0"/>
+                <path d="M366 160v26M380 160v26" stroke-opacity="0.5"/>
+              </g>
+              <!-- counter, agent and screen -->
+              <g class="pop" style="--d:600">
+                <circle cx="560" cy="80" r="13" class="fill-panel"/>
+                <path d="M547 78c0-9 6-13 13-13s13 4 13 13c-4-4-9-6-14-5-4 1-8 3-12 5z" class="fill-line"/>
+                <path d="M534 116c2-14 13-20 26-20s24 6 26 20" class="fill-panel"/>
+                <rect x="430" y="122" width="260" height="74" rx="4" class="fill-panel"/>
+                <rect x="420" y="112" width="280" height="12" rx="3" class="fill-panel"/>
+                <rect x="604" y="74" width="60" height="36" rx="4" class="fill-panel"/>
+                <path d="M634 110v2M614 84h30M614 94h20"/>
+              </g>
+              <!-- bag chute: the moment a bag crosses from frontstage to backstage -->
+              <path class="draw" style="--d:900" pathLength="1" d="M470 196C470 246 300 236 236 262"/>
+              <!-- baggage belt, rollers and scanner -->
+              <g class="pop" style="--d:1000">
+                <rect x="200" y="264" width="600" height="24" rx="12" class="fill-panel"/>
+                <path d="M520 290V242q30-18 60 0v48"/>
+              </g>
+              <g class="pop" style="--d:1150">
+                <rect x="290" y="236" width="50" height="28" rx="5" class="fill-panel"/>
+                <path d="M305 236v-6h20v6"/>
+                <rect x="440" y="242" width="62" height="22" rx="5" class="fill-panel"/>
+                <rect x="640" y="234" width="40" height="30" rx="5" class="fill-panel"/>
+                <path d="M652 234v-5h16v5"/>
+              </g>
+              <path class="draw" style="--d:1300" pathLength="1" d="M820 276H900M888 268l12 8-12 8"/>
+            </g>
+            <g class="fill-line">
+              <circle cx="224" cy="276" r="3"/><circle cx="264" cy="276" r="3"/><circle cx="304" cy="276" r="3"/><circle cx="344" cy="276" r="3"/><circle cx="384" cy="276" r="3"/><circle cx="424" cy="276" r="3"/><circle cx="464" cy="276" r="3"/><circle cx="504" cy="276" r="3"/><circle cx="544" cy="276" r="3"/><circle cx="584" cy="276" r="3"/><circle cx="624" cy="276" r="3"/><circle cx="664" cy="276" r="3"/><circle cx="704" cy="276" r="3"/><circle cx="744" cy="276" r="3"/><circle cx="776" cy="276" r="3"/>
+            </g>
+            <g class="fill-ink" font-family="Space Mono, monospace" font-size="12">
+              <text x="76" y="69" font-weight="700" class="fill-line">DEPARTURES</text>
+              <text x="76" y="98">YVR   09:40</text>
+              <text x="76" y="118">YUL   10:15</text>
+              <text x="76" y="138">HND   12:30</text>
+            </g>
+            <g class="fill-line" font-family="Gaegu, cursive" font-weight="700">
+              <text x="24" y="34" font-size="26">frontstage</text>
+              <text x="24" y="258" font-size="26">backstage</text>
+              <text x="936" y="216" font-size="22" text-anchor="end">line of visibility</text>
+              <text x="560" y="166" font-size="24" text-anchor="middle">check-in</text>
+            </g>
+          </svg>
+          <figcaption class="mt-3 font-hand text-xl leading-snug text-line">Everything above the dashed line is what travellers see. Press “Go backstage” to see what’s behind this page.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ============ Work ============ -->
+      <section id="work" aria-labelledby="work-title" class="pt-16 sm:pt-20">
+        <div class="max-w-2xl px-1">
+          <h2 id="work-title" class="h-line section-title" data-reveal
+              data-spec="Each project gets its own pair of panels, like a comic page, so it gets a full read.">Selected work</h2>
+          <p class="mt-4 text-lede text-on-page-muted">Research and design projects from my UX program at Laurier.</p>
+        </div>
+
+        <div class="mt-8 space-y-5">
+          <!-- Project 1 -->
+          <article id="work-blueprint" aria-labelledby="p1-title" class="grid gap-5 md:grid-cols-5">
+            <figure data-reveal class="panel grid place-items-center md:col-span-3"
+                    data-spec="Line art drawn as inline SVG with theme colours, so it redraws itself in dark mode.">
+              <svg viewBox="0 0 560 340" class="h-auto w-full" role="img" aria-labelledby="p1-svg-title">
+                <title id="p1-svg-title">Line drawing of a restaurant service blueprint: four lanes for guest actions, frontstage staff, backstage kitchen and support systems, split by a dashed line of visibility.</title>
+                <g class="fill-muted" font-family="Space Mono, monospace" font-size="11">
+                  <text x="16" y="45">Guest</text>
+                  <text x="16" y="121">Front</text>
+                  <text x="16" y="215">Back</text>
+                  <text x="16" y="295">Support</text>
                 </g>
-                <g class="fill-ink" font-family="Be Vietnam Pro, sans-serif" font-size="13">
-                  <text x="96" y="217">Depart: Fri, Dec 18</text><text x="306" y="217">Return: Mon, Dec 28</text>
+                <g class="stroke-line" stroke-width="1" stroke-opacity="0.35">
+                  <line class="grow-x" style="--d:0" x1="16" y1="78" x2="544" y2="78"/>
+                  <line class="grow-x" style="--d:80" x1="16" y1="250" x2="544" y2="250"/>
                 </g>
-              </g>
-              <g class="pop" style="--d:900">
-                <rect x="80" y="252" width="400" height="44" rx="22" class="fill-accent"/>
-                <text x="280" y="279" text-anchor="middle" class="fill-on-accent" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="700">Search flights</text>
-              </g>
-            </svg>
-          </figure>
-          <div class="md:col-span-5">
-            <p class="text-sm font-medium text-muted">UX research and prototyping, course project</p>
-            <h3 id="p2-title" class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">MapleSky Airlines booking prototype</h3>
-            <p class="mt-4 leading-relaxed">I interviewed people about how they book domestic flights in Canada, then turned what they told me into a prototype booking flow for MapleSky, a fictional Canadian airline.</p>
-            <p class="mt-5 text-sm text-muted"><span class="font-semibold text-ink">Methods:</span> user interviews, prototyping</p>
+                <line class="grow-x stroke-line" style="--d:160" x1="16" y1="164" x2="544" y2="164" stroke-width="2" stroke-dasharray="8 6"/>
+                <text class="pop fill-line" style="--d:900" x="544" y="156" text-anchor="end" font-family="Gaegu, cursive" font-weight="700" font-size="17">line of visibility</text>
+                <path class="draw stroke-line" style="--d:450" pathLength="1" stroke-width="1.6" fill="none" d="M155 58v42M263 58v42M371 58v42M479 58v42M263 134v60M306 211h22M371 194v-60M263 228v46M479 134v140"/>
+                <g font-family="Space Mono, monospace" font-size="10.5" text-anchor="middle">
+                  <g class="pop" style="--d:120"><rect x="112" y="24" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="155" y="45" class="fill-ink">Arrive</text></g>
+                  <g class="pop" style="--d:250"><rect x="220" y="24" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="263" y="45" class="fill-ink">Order</text></g>
+                  <g class="pop" style="--d:380"><rect x="328" y="24" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="371" y="45" class="fill-ink">Eat</text></g>
+                  <g class="pop" style="--d:510"><rect x="436" y="24" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="479" y="45" class="fill-ink">Pay</text></g>
+                  <g class="pop" style="--d:210"><rect x="112" y="100" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="155" y="121" class="fill-ink">Greet, seat</text></g>
+                  <g class="pop" style="--d:340"><rect x="220" y="100" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="263" y="121" class="fill-ink">Take order</text></g>
+                  <g class="pop" style="--d:470"><rect x="328" y="100" width="86" height="34" rx="7" class="fill-line stroke-line" stroke-width="1.6"/><text x="371" y="121" class="fill-on-line" font-weight="700">Serve</text></g>
+                  <g class="pop" style="--d:600"><rect x="436" y="100" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="479" y="121" class="fill-ink">Bring bill</text></g>
+                  <g class="pop" style="--d:430"><rect x="220" y="194" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="263" y="215" class="fill-ink">Ticket in</text></g>
+                  <g class="pop" style="--d:560"><rect x="328" y="194" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="371" y="215" class="fill-ink">Cook, plate</text></g>
+                  <g class="pop" style="--d:520"><rect x="220" y="274" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="263" y="295" class="fill-ink">POS</text></g>
+                  <g class="pop" style="--d:780"><rect x="436" y="274" width="86" height="34" rx="7" class="fill-panel stroke-line" stroke-width="1.6"/><text x="479" y="295" class="fill-ink">Payments</text></g>
+                </g>
+              </svg>
+            </figure>
+            <div class="panel flex flex-col justify-center md:col-span-2">
+              <p class="font-mono text-sm text-muted">Service design, multi-phase course project</p>
+              <h3 id="p1-title" class="mt-2 font-serif text-3xl font-medium leading-tight text-line">Service blueprint of a local restaurant</h3>
+              <p class="mt-4 leading-relaxed">I mapped Oriental Restaurant on Market Street in Brantford, lining up every guest action against what staff, the kitchen and the systems behind them were doing at the same moment.</p>
+              <p class="mt-3 leading-relaxed">The blueprint makes the backstage visible: everything that has to happen behind the counter for each moment a guest notices.</p>
+              <p class="mt-5 font-mono text-sm text-muted"><span class="font-bold text-line">Methods:</span> observation, service blueprinting, research synthesis</p>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article id="work-maplesky" aria-labelledby="p2-title" class="grid gap-5 md:grid-cols-5">
+            <figure data-reveal class="panel grid place-items-center md:order-last md:col-span-3">
+              <svg viewBox="0 0 560 340" class="h-auto w-full" role="img" aria-labelledby="p2-svg-title">
+                <title id="p2-svg-title">Line drawing of the MapleSky Airlines booking prototype: a flight search from Toronto to Vancouver with dates and a search button.</title>
+                <rect x="40" y="16" width="480" height="308" rx="16" class="fill-panel stroke-line" stroke-width="2"/>
+                <path d="M40 54H520" class="stroke-line" stroke-width="2"/>
+                <g class="fill-panel stroke-line" stroke-width="1.6"><circle cx="62" cy="35" r="5"/><circle cx="80" cy="35" r="5"/><circle cx="98" cy="35" r="5"/></g>
+                <path d="M80 92l6 -14 4 8 6-3-2 10 8-4-3 9h-8l1 8h-4l1-8h-8l-3-9 8 4-2-10 6 3z" class="fill-line"/>
+                <text x="112" y="96" class="fill-line" font-family="Newsreader, serif" font-size="20" font-weight="600">MapleSky</text>
+                <text x="80" y="152" class="fill-ink" font-family="Newsreader, serif" font-size="34" font-weight="500">YYZ</text>
+                <text x="480" y="152" text-anchor="end" class="fill-ink" font-family="Newsreader, serif" font-size="34" font-weight="500">YVR</text>
+                <line class="grow-x stroke-line" style="--d:150" x1="160" y1="140" x2="400" y2="140" stroke-width="1.6" stroke-dasharray="4 5"/>
+                <path class="fly fill-line" style="--d:250" d="M292 140l-22-9-4 2 12 7-12 7 4 2z"/>
+                <text x="80" y="174" class="fill-muted" font-family="Space Mono, monospace" font-size="11">Toronto</text>
+                <text x="480" y="174" text-anchor="end" class="fill-muted" font-family="Space Mono, monospace" font-size="11">Vancouver</text>
+                <g class="pop" style="--d:700">
+                  <g class="fill-panel stroke-line" stroke-width="1.6">
+                    <rect x="80" y="192" width="190" height="40" rx="8"/><rect x="290" y="192" width="190" height="40" rx="8"/>
+                  </g>
+                  <g class="fill-ink" font-family="Space Mono, monospace" font-size="11.5">
+                    <text x="94" y="217">Depart: Fri Dec 18</text><text x="304" y="217">Return: Mon Dec 28</text>
+                  </g>
+                </g>
+                <g class="pop" style="--d:900">
+                  <rect x="80" y="252" width="400" height="44" rx="8" class="fill-line"/>
+                  <text x="280" y="279" text-anchor="middle" class="fill-on-line" font-family="Space Mono, monospace" font-size="13" font-weight="700">SEARCH FLIGHTS</text>
+                </g>
+              </svg>
+            </figure>
+            <div class="panel flex flex-col justify-center md:col-span-2">
+              <p class="font-mono text-sm text-muted">UX research and prototyping, course project</p>
+              <h3 id="p2-title" class="mt-2 font-serif text-3xl font-medium leading-tight text-line">MapleSky Airlines booking prototype</h3>
+              <p class="mt-4 leading-relaxed">I interviewed people about how they book domestic flights in Canada, then turned what they told me into a prototype booking flow for MapleSky, a fictional Canadian airline.</p>
+              <p class="mt-5 font-mono text-sm text-muted"><span class="font-bold text-line">Methods:</span> user interviews, prototyping</p>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article id="work-diary" aria-labelledby="p3-title" class="grid gap-5 md:grid-cols-5">
+            <figure data-reveal class="panel grid place-items-center md:col-span-3">
+              <svg viewBox="0 0 560 300" class="h-auto w-full" role="img" aria-labelledby="p3-svg-title">
+                <title id="p3-svg-title">Line drawing of diary study data: a week of entries shown as circles of different sizes, with a trend line drawn across the days.</title>
+                <g class="stroke-line" stroke-width="1.2" stroke-opacity="0.45">
+                  <line x1="40" y1="40" x2="40" y2="240"/><line x1="40" y1="240" x2="530" y2="240"/>
+                  <line x1="40" y1="173" x2="530" y2="173" stroke-dasharray="3 5"/><line x1="40" y1="106" x2="530" y2="106" stroke-dasharray="3 5"/>
+                </g>
+                <g class="fill-line stroke-line" fill-opacity="0.12" stroke-width="1.4">
+                  <circle class="grow" style="--d:100" cx="90" cy="190" r="16"/><circle class="grow" style="--d:210" cx="160" cy="150" r="22"/><circle class="grow" style="--d:320" cx="230" cy="168" r="12"/><circle class="grow" style="--d:430" cx="300" cy="118" r="26"/><circle class="grow" style="--d:540" cx="370" cy="96" r="18"/><circle class="grow" style="--d:650" cx="440" cy="126" r="14"/><circle class="grow" style="--d:760" cx="510" cy="78" r="20"/>
+                </g>
+                <g class="fill-line">
+                  <circle class="pop" style="--d:150" cx="90" cy="190" r="4"/><circle class="pop" style="--d:260" cx="160" cy="150" r="4"/><circle class="pop" style="--d:370" cx="230" cy="168" r="4"/><circle class="pop" style="--d:480" cx="300" cy="118" r="4"/><circle class="pop" style="--d:590" cx="370" cy="96" r="4"/><circle class="pop" style="--d:700" cx="440" cy="126" r="4"/><circle class="pop" style="--d:810" cx="510" cy="78" r="4"/>
+                </g>
+                <path class="draw stroke-line" style="--d:500" pathLength="1" d="M90 190C125 170 130 150 160 150S205 170 230 168 270 125 300 118 345 98 370 96 415 128 440 126 485 84 510 78" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <g class="fill-muted" font-family="Space Mono, monospace" font-size="12" text-anchor="middle">
+                  <text x="90" y="266">Mon</text><text x="160" y="266">Tue</text><text x="230" y="266">Wed</text><text x="300" y="266">Thu</text><text x="370" y="266">Fri</text><text x="440" y="266">Sat</text><text x="510" y="266">Sun</text>
+                </g>
+              </svg>
+            </figure>
+            <div class="panel flex flex-col justify-center md:col-span-2">
+              <p class="font-mono text-sm text-muted">UX research, course project</p>
+              <h3 id="p3-title" class="mt-2 font-serif text-3xl font-medium leading-tight text-line">Diary study with data visualization</h3>
+              <p class="mt-4 leading-relaxed">I ran a diary study and built charts from the entries, so patterns over time could be read at a glance instead of staying buried in notes.</p>
+              <p class="mt-5 font-mono text-sm text-muted"><span class="font-bold text-line">Methods:</span> diary study, data visualization</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ Path (Assignment 2) ============ -->
+      <section id="path" aria-labelledby="path-title" class="pt-16 sm:pt-20">
+        <div class="grid gap-6 px-1 md:grid-cols-[1fr_auto] md:items-end">
+          <div class="max-w-2xl">
+            <h2 id="path-title" class="h-line section-title" data-reveal>The path so far</h2>
+            <p class="mt-4 text-lede text-on-page-muted">Three things I’ve stuck with, and the grade I’d honestly give each one.</p>
           </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article id="work-diary" aria-labelledby="p3-title" class="grid items-center gap-8 md:grid-cols-12 md:gap-12">
-          <figure data-reveal class="rounded-3xl bg-soft p-5 sm:p-8 md:col-span-7">
-            <svg viewBox="0 0 560 300" class="h-auto w-full" role="img" aria-labelledby="p3-svg-title">
-              <title id="p3-svg-title">Illustration of diary study data: a week of entries shown as dots of different sizes, with a trend line drawn across the days.</title>
-              <g class="stroke-line" stroke-width="1">
-                <line x1="40" y1="40" x2="40" y2="240"/><line x1="40" y1="240" x2="530" y2="240"/>
-                <line x1="40" y1="173" x2="530" y2="173" stroke-dasharray="3 5"/><line x1="40" y1="106" x2="530" y2="106" stroke-dasharray="3 5"/>
-              </g>
-              <g class="fill-accent" fill-opacity="0.22">
-                <circle class="grow" style="--d:100" cx="90" cy="190" r="16"/><circle class="grow" style="--d:210" cx="160" cy="150" r="22"/><circle class="grow" style="--d:320" cx="230" cy="168" r="12"/><circle class="grow" style="--d:430" cx="300" cy="118" r="26"/><circle class="grow" style="--d:540" cx="370" cy="96" r="18"/><circle class="grow" style="--d:650" cx="440" cy="126" r="14"/><circle class="grow" style="--d:760" cx="510" cy="78" r="20"/>
-              </g>
-              <g class="fill-accent">
-                <circle class="pop" style="--d:150" cx="90" cy="190" r="4"/><circle class="pop" style="--d:260" cx="160" cy="150" r="4"/><circle class="pop" style="--d:370" cx="230" cy="168" r="4"/><circle class="pop" style="--d:480" cx="300" cy="118" r="4"/><circle class="pop" style="--d:590" cx="370" cy="96" r="4"/><circle class="pop" style="--d:700" cx="440" cy="126" r="4"/><circle class="pop" style="--d:810" cx="510" cy="78" r="4"/>
-              </g>
-              <path class="draw stroke-ink" style="--d:500" pathLength="1" d="M90 190C125 170 130 150 160 150S205 170 230 168 270 125 300 118 345 98 370 96 415 128 440 126 485 84 510 78" stroke-width="2.5" fill="none"/>
-              <g class="fill-muted" font-family="Be Vietnam Pro, sans-serif" font-size="13" text-anchor="middle">
-                <text x="90" y="266">Mon</text><text x="160" y="266">Tue</text><text x="230" y="266">Wed</text><text x="300" y="266">Thu</text><text x="370" y="266">Fri</text><text x="440" y="266">Sat</text><text x="510" y="266">Sun</text>
-              </g>
-            </svg>
-          </figure>
-          <div class="md:col-span-5">
-            <p class="text-sm font-medium text-muted">UX research, course project</p>
-            <h3 id="p3-title" class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Diary study with data visualization</h3>
-            <p class="mt-4 leading-relaxed">I ran a diary study and built charts from the entries, so patterns over time could be read at a glance instead of staying buried in notes.</p>
-            <p class="mt-5 text-sm text-muted"><span class="font-semibold text-ink">Methods:</span> diary study, data visualization</p>
-          </div>
-        </article>
-      </div>
-
-      <!-- Toolkit -->
-      <div class="mt-24 grid gap-10 border-t border-line pt-12 sm:mt-32 sm:grid-cols-3">
-        <h3 class="text-xl font-bold sm:col-span-3">What I bring to a team</h3>
-        <div>
-          <h4 class="font-semibold">Research</h4>
-          <p class="mt-2 leading-relaxed text-muted">User interviews, surveys, diary studies, qualitative coding, personas, usability testing</p>
-        </div>
-        <div>
-          <h4 class="font-semibold">Design</h4>
-          <p class="mt-2 leading-relaxed text-muted">Service blueprints, prototyping, visual design in Illustrator, Photoshop and InDesign</p>
-        </div>
-        <div>
-          <h4 class="font-semibold">Build</h4>
-          <p class="mt-2 leading-relaxed text-muted">HTML, CSS, Tailwind CSS, GitHub, and AI as a working partner</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Path (Assignment 2) ============ -->
-    <section id="path" aria-labelledby="path-title" class="border-y border-line bg-surface">
-      <div class="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <div class="lg:sticky lg:top-28">
-            <h2 id="path-title" class="h-line text-title font-bold" data-reveal>The path so far</h2>
-            <p class="mt-4 text-lede text-muted">Three things I’ve stuck with, and the grade I’d honestly give each one.</p>
-            <dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-              <dt class="font-bold">A</dt><dd class="text-muted">Couldn’t be better</dd>
-              <dt class="font-bold">B</dt><dd class="text-muted">For the most part enjoyable</dd>
-              <dt class="font-bold">C</dt><dd class="text-muted">It was OK</dd>
-            </dl>
-          </div>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-mono text-sm">
+            <dt class="font-bold">A</dt><dd class="text-on-page-muted">Couldn’t be better</dd>
+            <dt class="font-bold">B</dt><dd class="text-on-page-muted">For the most part enjoyable</dd>
+            <dt class="font-bold">C</dt><dd class="text-on-page-muted">It was OK</dd>
+          </dl>
         </div>
 
-        <ul class="divide-y divide-line lg:col-span-8" role="list">
-          <!-- UX at Laurier -->
-          <li data-reveal class="grid grid-cols-[auto_1fr] gap-x-6 py-10 first:pt-0 sm:gap-x-8">
+        <ul class="mt-8 grid gap-5" role="list">
+          <li data-reveal class="panel grid grid-cols-[auto_1fr] gap-x-6 sm:gap-x-8">
             <div class="col-start-2 row-start-1">
-              <h3 class="text-2xl font-bold tracking-tight">Studying UX at Laurier</h3>
-              <p class="mt-1 text-sm text-muted">Since starting my program</p>
+              <h3 class="font-serif text-3xl font-medium leading-tight text-line">Studying UX at Laurier</h3>
+              <p class="mt-1 font-mono text-sm text-muted">Since starting my program</p>
               <p class="mt-4 leading-relaxed">User research, service blueprints, diary studies, usability testing and prototypes. It gave me a way to look at everyday experiences and work out why they work or don’t.</p>
               <details class="group mt-4">
-                <summary class="inline-flex cursor-pointer items-center gap-2 rounded-md py-1 font-semibold text-accent">
+                <summary class="inline-flex cursor-pointer items-center gap-2 rounded-md py-1 font-mono text-sm font-bold text-line">
                   <svg class="chev size-4 transition-transform" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
                   Best memory and the hard part
                 </summary>
@@ -269,20 +391,19 @@
                 </dl>
               </details>
             </div>
-            <p class="col-start-1 row-start-1" data-spec="Grades from Assignment 2, kept honest.">
-              <span class="stamp grade bg-soft text-ink" aria-hidden="true">B</span>
+            <p class="col-start-1 row-start-1" data-spec="Grades from Assignment 2, stamped on like a report card.">
+              <span class="stamp grade grade-b" aria-hidden="true">B</span>
               <span class="sr-only">Grade B: for the most part enjoyable</span>
             </p>
           </li>
 
-          <!-- Investing -->
-          <li data-reveal class="grid grid-cols-[auto_1fr] gap-x-6 py-10 sm:gap-x-8">
+          <li data-reveal class="panel grid grid-cols-[auto_1fr] gap-x-6 sm:gap-x-8">
             <div class="col-start-2 row-start-1">
-              <h3 class="text-2xl font-bold tracking-tight">Teaching myself to invest</h3>
-              <p class="mt-1 text-sm text-muted">The past couple of years, still going</p>
+              <h3 class="font-serif text-3xl font-medium leading-tight text-line">Teaching myself to invest</h3>
+              <p class="mt-1 font-mono text-sm text-muted">The past couple of years, still going</p>
               <p class="mt-4 leading-relaxed">Researching companies, industries and long-term themes like AI infrastructure and energy. It made me think long-term, weigh risk and look past hype.</p>
               <details class="group mt-4">
-                <summary class="inline-flex cursor-pointer items-center gap-2 rounded-md py-1 font-semibold text-accent">
+                <summary class="inline-flex cursor-pointer items-center gap-2 rounded-md py-1 font-mono text-sm font-bold text-line">
                   <svg class="chev size-4 transition-transform" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
                   Best memory and the hard part
                 </summary>
@@ -293,19 +414,18 @@
               </details>
             </div>
             <p class="col-start-1 row-start-1">
-              <span class="stamp grade bg-soft text-ink" aria-hidden="true">B</span>
+              <span class="stamp grade grade-b" aria-hidden="true">B</span>
               <span class="sr-only">Grade B: for the most part enjoyable</span>
             </p>
           </li>
 
-          <!-- Gym -->
-          <li data-reveal class="grid grid-cols-[auto_1fr] gap-x-6 py-10 last:pb-0 sm:gap-x-8">
+          <li data-reveal class="panel grid grid-cols-[auto_1fr] gap-x-6 sm:gap-x-8">
             <div class="col-start-2 row-start-1">
-              <h3 class="text-2xl font-bold tracking-tight">Training at the gym</h3>
-              <p class="mt-1 text-sm text-muted">Most mornings, ongoing</p>
+              <h3 class="font-serif text-3xl font-medium leading-tight text-line">Training at the gym</h3>
+              <p class="mt-1 font-mono text-sm text-muted">Most mornings, ongoing</p>
               <p class="mt-4 leading-relaxed">Pushing sets to failure, tracking protein and walking around 10,000 steps a day. It built the discipline I bring to everything else: consistent effort pays off.</p>
               <details class="group mt-4">
-                <summary class="inline-flex cursor-pointer items-center gap-2 rounded-md py-1 font-semibold text-accent">
+                <summary class="inline-flex cursor-pointer items-center gap-2 rounded-md py-1 font-mono text-sm font-bold text-line">
                   <svg class="chev size-4 transition-transform" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
                   Best memory and the hard part
                 </summary>
@@ -316,126 +436,121 @@
               </details>
             </div>
             <p class="col-start-1 row-start-1">
-              <span class="stamp grade bg-accent text-on-accent" aria-hidden="true">A</span>
+              <span class="stamp grade grade-a" aria-hidden="true">A</span>
               <span class="sr-only">Grade A: couldn’t be better</span>
             </p>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ Goals (Assignment 1) ============ -->
-    <section id="goals" aria-labelledby="goals-title" class="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-      <div class="max-w-2xl">
-        <h2 id="goals-title" class="h-line text-title font-bold" data-reveal
-            data-spec="Goals from Assignment 1, written for a coffee with a classmate five years from now.">Five years from now</h2>
-        <p class="mt-4 text-lede text-muted">Picture running into a classmate at an airport in 2031. We have time for one coffee. This is what I want to be able to tell them.</p>
-      </div>
-
-      <div class="mt-14 grid gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-line sm:grid-cols-2">
-        <article class="bg-paper p-8 sm:p-10">
-          <h3 class="text-xl font-bold">A design career</h3>
-          <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-accent">
-            <li>Graduated from Laurier with a portfolio I’m proud of</li>
-            <li>Working where design solves real problems</li>
-            <li>No longer feeling like a beginner</li>
-          </ul>
-        </article>
-        <article class="bg-paper p-8 sm:p-10">
-          <h3 class="text-xl font-bold">Independence</h3>
-          <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-accent">
-            <li>Financially independent, building long-term wealth</li>
-            <li>Managing my own investment portfolio</li>
-            <li>Able to afford what I want without asking my family</li>
-          </ul>
-        </article>
-        <article class="bg-paper p-8 sm:p-10">
-          <h3 class="text-xl font-bold">Experience</h3>
-          <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-accent">
-            <li>Travelled across Canada, the US and Asia</li>
-            <li>Met other cultures in person, not just online</li>
-            <li>Made memories with friends outside school and work</li>
-          </ul>
-        </article>
-        <article class="bg-paper p-8 sm:p-10">
-          <h3 class="text-xl font-bold">Lifestyle</h3>
-          <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-accent">
-            <li>A level of fitness I’m proud of</li>
-            <li>My own style, down to a signature fragrance</li>
-            <li>A life that feels like me: design, fashion, fitness, travel and good food</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="mt-16 grid gap-6 lg:grid-cols-12">
-        <h3 class="text-xl font-bold lg:col-span-4">How school fits in</h3>
-        <div class="lg:col-span-8">
-          <p class="max-w-[65ch] leading-relaxed">My five-year goals connect closely to what I’m learning at university, especially building a career in UX and design. Through projects, feedback, research and problem-solving, I’m developing skills I can use after graduation. Oudkerk Pool et al. (2020) explain that portfolios can show a student’s development through experiences, performance and feedback, which matches my goal of a design portfolio that shows my growth. Goals like financial independence, travel and lifestyle are more personal and aren’t measured by academic learning outcomes. Overall, university is helping me build the skills I need for my career and future.</p>
-          <p class="mt-4 max-w-[65ch] text-sm leading-relaxed text-muted">Oudkerk Pool, A., Jaarsma, A. D. C., Driessen, E. W., &amp; Govaerts, M. J. B. (2020). Student perspectives on competency-based portfolios: Does a portfolio reflect their competence development? <cite>Perspectives on Medical Education, 9</cite>(3), 166–172. <a class="break-all underline underline-offset-4" href="https://doi.org/10.1007/s40037-020-00571-7">https://doi.org/10.1007/s40037-020-00571-7</a></p>
+      <!-- ============ Goals (Assignment 1) ============ -->
+      <section id="goals" aria-labelledby="goals-title" class="pt-16 sm:pt-20">
+        <div class="max-w-2xl px-1">
+          <h2 id="goals-title" class="h-line section-title" data-reveal
+              data-spec="Goals from Assignment 1, written for a coffee with a classmate five years from now.">Five years from now</h2>
+          <p class="mt-4 text-lede text-on-page-muted">Picture running into a classmate at an airport in 2031. We have time for one coffee. This is what I want to be able to tell them.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- ============ Contact ============ -->
-    <section id="contact" aria-labelledby="contact-title" class="overflow-x-clip bg-accent text-on-accent">
-      <div class="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
-        <h2 id="contact-title" class="text-display font-extrabold will-change-transform" data-spec="Slides in with your scroll, not on a timer. Every scroll effect switches off if your system asks for reduced motion.">Let’s talk.</h2>
-        <p class="mt-6 max-w-[52ch] text-lede">Questions about a project, or a service that frustrates you? Email me, or send a message through my contact form.</p>
-        <p class="mt-10">
-          <a href="mailto:nguy6080@mylaurier.ca"
-             class="inline-block break-all rounded-md text-2xl font-bold underline decoration-2 underline-offset-8 hover:decoration-4 sm:text-4xl"
-             data-spec="A big target and a plain address, with a contact form one click away for longer messages.">nguy6080@mylaurier.ca</a>
-        </p>
-        <p class="mt-8">
-          <a href="contact.html" class="btn bg-on-accent text-accent hover:bg-ink hover:text-paper">Send me a message</a>
-        </p>
-        <p class="mt-8"><a href="https://github.com/petethenguyen" class="font-semibold underline decoration-2 underline-offset-4">GitHub: petethenguyen</a></p>
-      </div>
-    </section>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+          <article class="panel">
+            <h3 class="font-serif text-2xl font-medium text-line">A design career</h3>
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-line">
+              <li>Graduated from Laurier with a portfolio I’m proud of</li>
+              <li>Working where design solves real problems</li>
+              <li>No longer feeling like a beginner</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3 class="font-serif text-2xl font-medium text-line">Independence</h3>
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-line">
+              <li>Financially independent, building long-term wealth</li>
+              <li>Managing my own investment portfolio</li>
+              <li>Able to afford what I want without asking my family</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3 class="font-serif text-2xl font-medium text-line">Experience</h3>
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-line">
+              <li>Travelled across Canada, the US and Asia</li>
+              <li>Met other cultures in person, not just online</li>
+              <li>Made memories with friends outside school and work</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3 class="font-serif text-2xl font-medium text-line">Lifestyle</h3>
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-line">
+              <li>A level of fitness I’m proud of</li>
+              <li>My own style, down to a signature fragrance</li>
+              <li>A life that feels like me: design, fashion, fitness, travel and good food</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel mt-5 grid gap-6 lg:grid-cols-12">
+          <h3 class="font-serif text-2xl font-medium text-line lg:col-span-4">How school fits in</h3>
+          <div class="lg:col-span-8">
+            <p class="max-w-[65ch] leading-relaxed">My five-year goals connect closely to what I’m learning at university, especially building a career in UX and design. Through projects, feedback, research and problem-solving, I’m developing skills I can use after graduation. Oudkerk Pool et al. (2020) explain that portfolios can show a student’s development through experiences, performance and feedback, which matches my goal of a design portfolio that shows my growth. Goals like financial independence, travel and lifestyle are more personal and aren’t measured by academic learning outcomes. Overall, university is helping me build the skills I need for my career and future.</p>
+            <p class="mt-4 max-w-[65ch] text-sm leading-relaxed text-muted">Oudkerk Pool, A., Jaarsma, A. D. C., Driessen, E. W., &amp; Govaerts, M. J. B. (2020). Student perspectives on competency-based portfolios: Does a portfolio reflect their competence development? <cite>Perspectives on Medical Education, 9</cite>(3), 166–172. <a class="break-all underline underline-offset-4" href="https://doi.org/10.1007/s40037-020-00571-7">https://doi.org/10.1007/s40037-020-00571-7</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Contact ============ -->
+      <section id="contact" aria-labelledby="contact-title" class="pt-16 sm:pt-20">
+        <div class="panel overflow-hidden sm:p-12">
+          <h2 id="contact-title" class="font-serif text-display font-normal text-line will-change-transform"
+              data-spec="Slides into place with your scroll, not on a timer. Every scroll effect switches off if your system asks for reduced motion.">Let’s talk.</h2>
+          <p class="mt-6 max-w-[52ch] text-lede">Questions about a project, or a service that frustrates you? Email me, or send a message through my contact form.</p>
+          <p class="mt-8">
+            <a href="mailto:nguy6080@mylaurier.ca"
+               class="inline-block rounded-md font-mono text-xl font-bold break-all text-line underline decoration-2 underline-offset-8 hover:decoration-4 sm:text-3xl"
+               data-spec="A big target and a plain address, with a contact form one click away for longer messages.">nguy6080@mylaurier.ca</a>
+          </p>
+          <p class="mt-8 flex flex-wrap gap-3">
+            <a href="contact.html" class="btn btn-solid">Send me a message</a>
+            <a href="https://github.com/petethenguyen" class="btn btn-line">GitHub: petethenguyen</a>
+          </p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- ============ Footer ============ -->
-  <footer class="relative z-10 bg-paper">
-    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 text-sm text-muted sm:flex-row sm:items-start sm:justify-between sm:px-10">
+  <footer class="relative z-10">
+    <div class="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 pt-6 pb-10 font-mono text-sm text-on-page-muted sm:flex-row sm:items-start sm:justify-between sm:px-7">
       <div>
         <p>Designed and built by Peter Nguyen, with help from AI.</p>
         <p class="mt-1">UX220, Wilfrid Laurier University, 2026.</p>
       </div>
       <nav aria-label="Earlier assignments">
         <ul class="space-y-1 sm:text-right">
-          <li><a href="https://ptrngn.github.io/Assignment-1/" class="underline underline-offset-4 hover:text-ink">Assignment 1: five-year goals</a></li>
-          <li><a href="https://ptrngn.github.io/assignment-2/" class="underline underline-offset-4 hover:text-ink">Assignment 2: looking back</a></li>
+          <li><a href="https://ptrngn.github.io/Assignment-1/" class="underline underline-offset-4 hover:text-on-page">Assignment 1: five-year goals</a></li>
+          <li><a href="https://ptrngn.github.io/assignment-2/" class="underline underline-offset-4 hover:text-on-page">Assignment 2: looking back</a></li>
         </ul>
       </nav>
     </div>
   </footer>
 
   <!-- ============ Backstage layer ============ -->
-  <div class="bp-grid" aria-hidden="true">
-    <div class="bp-cols mx-auto grid max-w-6xl grid-cols-4 gap-6 px-6 sm:grid-cols-12 sm:px-10">
-      <span></span><span></span><span></span><span></span>
-      <span class="hidden sm:block"></span><span class="hidden sm:block"></span><span class="hidden sm:block"></span><span class="hidden sm:block"></span>
-      <span class="hidden sm:block"></span><span class="hidden sm:block"></span><span class="hidden sm:block"></span><span class="hidden sm:block"></span>
-    </div>
-  </div>
+  <div class="bp-grid" aria-hidden="true"></div>
 
   <aside id="backstage-panel" hidden aria-labelledby="bs-title"
-         class="fixed inset-x-3 bottom-3 z-50 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-2xl bg-bp p-5 text-paper shadow-2xl lg:inset-x-auto lg:inset-y-0 lg:right-0 lg:max-h-none lg:w-[24rem] lg:rounded-none lg:p-7 lg:shadow-none">
+         class="fixed inset-x-3 bottom-3 z-50 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-xl border-2 border-mark bg-panel p-5 text-ink shadow-2xl lg:inset-x-auto lg:inset-y-0 lg:right-0 lg:max-h-none lg:w-[24rem] lg:rounded-none lg:border-0 lg:border-l-2 lg:p-7 lg:shadow-none">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <h2 id="bs-title" tabindex="-1" class="font-mono text-3xl outline-none">Backstage</h2>
-        <p class="mt-1 text-sm">Everything below runs live in your browser, on this page, right now.</p>
+        <h2 id="bs-title" tabindex="-1" class="font-hand text-4xl leading-none text-mark outline-none">Backstage</h2>
+        <p class="mt-2 font-mono text-xs leading-relaxed">Everything below runs live in your browser, on this page, right now.</p>
       </div>
-      <button id="backstage-close" type="button" class="shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ring-current ring-inset hover:bg-paper hover:text-bp">Close</button>
+      <button id="backstage-close" type="button" class="shrink-0 rounded-md border-2 border-mark px-3 py-1.5 font-mono text-xs font-bold text-mark uppercase hover:bg-mark hover:text-on-mark">Close</button>
     </div>
 
-    <h3 class="mt-7 text-base font-bold">Live checks</h3>
-    <dl id="bs-list" class="mt-3 space-y-4 text-sm"></dl>
-    <button id="bs-rerun" type="button" class="mt-5 w-full rounded-full bg-paper px-4 py-2.5 text-sm font-semibold text-bp hover:opacity-90">Run the checks again</button>
+    <h3 class="mt-7 font-mono text-sm font-bold text-line">Live checks</h3>
+    <dl id="bs-list" class="mt-3 space-y-4 text-[0.95rem]"></dl>
+    <button id="bs-rerun" type="button" class="btn btn-solid mt-5 w-full justify-center">Run the checks again</button>
 
-    <h3 class="mt-9 text-base font-bold">Design notes</h3>
-    <p class="mt-1 text-sm">Numbers match the markers on the page. Select one to jump to it.</p>
-    <ol id="bs-notes" class="mt-3 space-y-2 text-sm" role="list"></ol>
+    <h3 class="mt-9 font-mono text-sm font-bold text-line">Design notes</h3>
+    <p class="mt-1 text-[0.95rem] text-muted">Numbers match the red markers on the page. Select one to jump to it.</p>
+    <ol id="bs-notes" class="mt-3 space-y-2" role="list"></ol>
   </aside>
 
   <p id="sr-status" class="sr-only" aria-live="polite"></p>
