@@ -1,9 +1,9 @@
 /*
   Peter Nguyen portfolio
   1. Theme: follows the browser's light/dark preference; the button overrides it for this visit only.
-  2. Navigation: marks the section you're reading with aria-current.
+  2. Navigation: a step-by-step nav; dots fill in as you reach each section, aria-current marks where you are.
   3. Backstage: reveals the grid, design notes and live accessibility checks behind the page.
-  4. Scroll effects: lines draw in, grades stamp on, a progress line follows you.
+  4. Scroll effects: line drawings sketch themselves, grades stamp on, "Let's talk." slides in.
 */
 (() => {
   const root = document.documentElement;
@@ -76,15 +76,6 @@
     { rootMargin: "-40% 0px -55% 0px" }
   );
   sections.forEach((s) => observer.observe(s));
-
-  // Clear the highlight when back at the top
-  const hero = document.getElementById("top");
-  new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) navLinks.forEach((a) => a.removeAttribute("aria-current"));
-    },
-    { rootMargin: "-40% 0px -55% 0px" }
-  ).observe(hero);
 
   /* ------------------------------------------------------------------
      3. Backstage
@@ -210,10 +201,13 @@
     document.querySelectorAll(".bp-marker").forEach((m) => m.remove());
     specs().forEach((el, i) => {
       const { short } = measure(el);
-      const host = el.closest("header") || layer;
+      // Elements inside sticky areas (header, profile sidebar) get their marker
+      // pinned to that area, so it stays attached while the page scrolls.
+      const pinned = el.closest("[data-pin]");
+      const host = pinned && getComputedStyle(pinned).position === "sticky" ? pinned : layer;
       const r = el.getBoundingClientRect();
       const origin = host === layer ? { left: -scrollX, top: -scrollY } : host.getBoundingClientRect();
-      const inHeader = host !== layer;
+      const inHeader = host.tagName === "HEADER";
 
       const m = document.createElement("span");
       m.className = "bp-marker";
@@ -229,7 +223,7 @@
       const rightEdge = bodyBox.right - parseFloat(getComputedStyle(document.body).paddingRight) - origin.left;
       let x = Math.max(4, r.left - origin.left - 8);
       if (x + m.offsetWidth > rightEdge - 4) x = Math.max(4, Math.min(r.right - origin.left + 8, rightEdge - 4) - m.offsetWidth);
-      const y = inHeader ? r.bottom - origin.top + 2 : r.top - origin.top - 6 - 12;
+      const y = inHeader ? r.bottom - origin.top + 2 : r.top - origin.top - 6 - 12 + (host === layer ? 0 : host.scrollTop);
       m.style.left = `${x}px`;
       m.style.top = `${y}px`;
     });
@@ -242,9 +236,9 @@
         const li = document.createElement("li");
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "grid w-full grid-cols-[1.5rem_1fr] gap-x-3 rounded-xl p-2 text-left hover:bg-paper/15";
+        btn.className = "grid w-full grid-cols-[1.5rem_1fr] gap-x-3 rounded-lg p-2 text-left hover:bg-soft";
         const num = document.createElement("span");
-        num.className = "grid size-6 place-items-center rounded-full bg-paper text-xs font-extrabold text-bp";
+        num.className = "grid size-6 place-items-center rounded-full bg-mark font-mono text-xs font-bold text-on-mark";
         num.setAttribute("aria-hidden", "true");
         num.textContent = i + 1;
         const body = document.createElement("span");
@@ -253,10 +247,10 @@
         label.className = "sr-only";
         label.textContent = `Note ${i + 1}: `;
         const note = document.createElement("span");
-        note.className = "block font-semibold";
+        note.className = "block font-semibold text-ink";
         note.textContent = el.dataset.spec;
         const spec = document.createElement("span");
-        spec.className = "mt-1 block font-mono";
+        spec.className = "mt-1 block font-mono text-xs text-muted";
         spec.textContent = `<${el.tagName.toLowerCase()}> ${long}`;
         body.append(label, note, spec);
         btn.append(num, body);
@@ -372,7 +366,7 @@
       },
       {
         label: "Typefaces",
-        value: "Be Vietnam Pro and Xanh Mono, both made in Vietnam",
+        value: "Newsreader for reading, Space Mono for labels, Gaegu for hand-drawn notes",
         ok: true,
       },
       {
@@ -391,10 +385,10 @@
         row.className = "grid grid-cols-[1.25rem_1fr] gap-x-2";
         const mark = document.createElement("span");
         mark.setAttribute("aria-hidden", "true");
-        mark.className = "font-mono text-base leading-5";
+        mark.className = "font-mono text-base leading-5 text-mark";
         mark.textContent = ok ? "✓" : "!";
         const dt = document.createElement("dt");
-        dt.className = "font-semibold";
+        dt.className = "font-mono text-sm font-bold text-line";
         dt.textContent = label;
         const dd = document.createElement("dd");
         dd.className = "col-start-2 mt-0.5 leading-snug";
@@ -483,27 +477,53 @@
 
   const progress = document.getElementById("scroll-progress");
   const talk = document.getElementById("contact-title");
+  const talkRange = document.createRange();
+  talkRange.selectNodeContents(talk);
   let scrollQueued = false;
+
+  // Step nav: the line fills between dots so each dot fills exactly as its section arrives
+  function updateSteps() {
+    const mid = scrollY + innerHeight * 0.45;
+    const atBottom = scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
+    const tops = sections.map((sec) => sec.getBoundingClientRect().top + scrollY);
+    const last = tops.length - 1;
+    let fill = 1;
+    if (!atBottom) {
+      for (let i = 0; i < last; i++) {
+        if (mid < tops[i + 1]) {
+          fill = (i + Math.min(1, Math.max(0, (mid - tops[i]) / (tops[i + 1] - tops[i])))) / last;
+          break;
+        }
+      }
+    }
+    progress.style.transform = `scaleX(${fill.toFixed(4)})`;
+    navLinks.forEach((a, i) => {
+      if (atBottom || tops[i] <= mid) a.setAttribute("data-reached", "");
+      else a.removeAttribute("data-reached");
+    });
+    if (atBottom) {
+      navLinks.forEach((a, i) => (i === last ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    }
+  }
 
   function onScroll() {
     if (scrollQueued) return;
     scrollQueued = true;
     requestAnimationFrame(() => {
       scrollQueued = false;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      updateSteps();
 
       if (reduceMotion.matches || backstageOn()) {
         talk.style.transform = "";
         return;
       }
-      // "Let's talk." slides in from the screen edge as its section scrolls into view.
-      // It never leaves its green section, so its colour contrast is always measurable.
+      // "Let's talk." slides in from the right edge of its panel as the panel scrolls into view.
+      // It never leaves its panel, so its colour contrast is always measurable.
       const top = talk.getBoundingClientRect().top;
       const t = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight * 0.75)));
       const eased = 1 - (1 - t) ** 3;
-      const room = Math.max(0, talk.offsetLeft - 8);
-      talk.style.transform = `translateX(${(-(1 - eased) * room).toFixed(1)}px)`;
+      const room = Math.max(0, talk.clientWidth - talkRange.getBoundingClientRect().width - 4);
+      talk.style.transform = `translateX(${((1 - eased) * room).toFixed(1)}px)`;
     });
   }
   addEventListener("scroll", onScroll, { passive: true });
