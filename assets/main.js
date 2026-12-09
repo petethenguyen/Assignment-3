@@ -2,6 +2,7 @@
   Peter Nguyen portfolio
   1. Theme: follows the browser's light/dark preference; the button overrides it for this visit only.
   2. Navigation: a step-by-step nav; dots fill in as you reach each section, aria-current marks where you are.
+     The nav is a flight: a plane takes off at "home" and lands at "contact"; a baggage cart follows on the ground.
   3. Backstage: reveals the grid, design notes and live accessibility checks behind the page.
   4. Scroll effects: line drawings sketch themselves, grades stamp on, "Let's talk." slides in.
 */
@@ -481,11 +482,61 @@
   talkRange.selectNodeContents(talk);
   let scrollQueued = false;
 
+  // ---- The flight -------------------------------------------------
+  // The plane follows the scroll a little behind (it eases toward its target),
+  // and the baggage cart on the ground follows the plane further behind.
+  const flight = document.getElementById("flight");
+  const plane = document.getElementById("flight-plane");
+  const cart = document.getElementById("flight-cart");
+  const smooth = (t) => t * t * (3 - 2 * t);
+  let planeP = null;
+  let cartP = null;
+  let targetP = 0;
+  let flying = false;
+
+  function drawFlight() {
+    const w = flight.clientWidth;
+    const climb = Math.min(1, planeP / 0.14);                // take-off between home and work
+    const descent = Math.min(1, Math.max(0, (planeP - 0.88) / 0.12)); // landing before contact
+    const altitude = smooth(climb) * (1 - smooth(descent));
+    const pitch = -16 * 4 * climb * (1 - climb) + 10 * 4 * descent * (1 - descent);
+    const taxi = 20 * (1 - altitude);                         // parked just past the dot on the ground
+    const x = planeP * w + taxi;
+    const y = 23 - altitude * 12;                             // 23 = sitting on the line, 11 = cruising
+    plane.style.transform = `translate(${(x - 11).toFixed(1)}px, ${(y - 11).toFixed(1)}px) rotate(${pitch.toFixed(1)}deg)`;
+    cart.style.transform = `translateX(${(cartP * w - 12).toFixed(1)}px)`;
+  }
+
+  function flyTo(p) {
+    targetP = p;
+    if (planeP === null || reduceMotion.matches) {
+      planeP = cartP = p;
+      drawFlight();
+      return;
+    }
+    if (!flying) {
+      flying = true;
+      requestAnimationFrame(tick);
+    }
+  }
+
+  function tick() {
+    planeP += (targetP - planeP) * 0.07;
+    cartP += (planeP - cartP) * 0.05;
+    const done = Math.abs(targetP - planeP) < 0.0004 && Math.abs(targetP - cartP) < 0.0004;
+    if (done) planeP = cartP = targetP;
+    drawFlight();
+    if (done) flying = false;
+    else requestAnimationFrame(tick);
+  }
+
   // Step nav: the line fills between dots so each dot fills exactly as its section arrives
   function updateSteps() {
     const mid = scrollY + innerHeight * 0.45;
     const atBottom = scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
     const tops = sections.map((sec) => sec.getBoundingClientRect().top + scrollY);
+    // At the very top of the page the plane should still be on the ground at "home"
+    tops[0] = Math.max(tops[0], innerHeight * 0.45);
     const last = tops.length - 1;
     let fill = 1;
     if (!atBottom) {
@@ -497,6 +548,7 @@
       }
     }
     progress.style.transform = `scaleX(${fill.toFixed(4)})`;
+    flyTo(fill);
     navLinks.forEach((a, i) => {
       if (atBottom || tops[i] <= mid) a.setAttribute("data-reached", "");
       else a.removeAttribute("data-reached");
@@ -527,7 +579,10 @@
     });
   }
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
+  addEventListener("resize", () => {
+    onScroll();
+    if (planeP !== null) drawFlight();
+  });
   reduceMotion.addEventListener("change", onScroll);
   onScroll();
 })();

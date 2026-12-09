@@ -120,7 +120,7 @@
 ---------------------------------------------------------------- */
 @layer base {
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6.75rem;
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -173,7 +173,7 @@
 
   /* Step-by-step nav */
   .step {
-    @apply flex flex-col items-center gap-1 rounded-md px-1 pt-2 pb-1.5 font-mono text-[0.75rem] lowercase text-on-page-muted transition-colors hover:text-on-page sm:text-[0.8125rem];
+    @apply flex flex-col items-center gap-1 rounded-md px-1 pt-[25px] pb-1.5 font-mono text-[0.75rem] lowercase text-on-page-muted transition-colors hover:text-on-page sm:text-[0.8125rem];
   }
   .step .dot {
     @apply relative z-10 block size-[18px] rounded-full border-2 border-on-page bg-page transition-[background-color,box-shadow] duration-300;
@@ -199,6 +199,27 @@
   .grade-b {
     @apply border-2 border-line text-line;
     box-shadow: inset 0 0 0 3px var(--panel), inset 0 0 0 5px var(--line);
+  }
+
+  /* Theme icon: a sun in light mode that morphs into a moon in dark mode */
+  .theme-icon .sun-core {
+    transform-origin: 12px 12px;
+    transition: transform 0.55s var(--ease-out-soft);
+  }
+  .theme-icon .moon-cut {
+    transform: translate(9px, -9px);
+    transition: transform 0.55s var(--ease-out-soft);
+  }
+  .theme-icon .sun-rays {
+    transform-origin: 12px 12px;
+    transition: transform 0.55s var(--ease-out-soft), opacity 0.3s ease-out;
+  }
+  .theme-icon {
+    @variant dark {
+      .sun-core { transform: scale(1.45); }
+      .moon-cut { transform: none; }
+      .sun-rays { transform: rotate(60deg) scale(0.3); opacity: 0; }
+    }
   }
 
   details > summary { list-style: none; }
@@ -380,6 +401,13 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Flight nav: plane and baggage cart are positioned by assets/main.js */
+#flight-plane,
+#flight-cart {
+  will-change: transform;
+  transform-origin: center;
 }
 
 /* View transition for the theme switch (circular reveal) */
