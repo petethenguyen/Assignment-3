@@ -486,17 +486,10 @@
 @keyframes issue-in {
   from { opacity: 0; transform: translateY(10px); }
 }
-#cat-fix.is-nudged {
-  animation: nudge 0.5s ease-in-out;
-}
-@keyframes nudge {
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .cat, .cat.is-moving, .talk-text, #contact-email { transition: none !important; }
-  .cat.is-walking .cat-sit, .cat-issue:not([hidden]), #cat-fix.is-nudged { animation: none !important; }
+  .cat.is-walking .cat-sit, .cat-issue:not([hidden]) { animation: none !important; }
 }
 
 /* View transition for the theme switch (circular reveal) */

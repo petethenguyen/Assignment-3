@@ -5,7 +5,7 @@
      The nav is a flight: a plane takes off at "home" and lands at "contact"; a baggage cart follows on the ground.
   3. Backstage: reveals the grid, design notes and live accessibility checks behind the page.
   4. Scroll effects: line drawings sketch themselves, grades stamp on, "Let's talk." slides in.
-  5. The cat: near the end a cat sits on the main button; the visitor fixes it and the cat sleeps backstage.
+  5. The cat: near the end a cat sits on the main button; the visitor pats it and it naps backstage.
 */
 (() => {
   const root = document.documentElement;
@@ -658,7 +658,7 @@
     say("mrrp.");
     await wait(500);
     issue.hidden = false;
-    status.textContent = "A cat sat down on the Send me a message button. Use the Fix it button in the issue to fix it.";
+    status.textContent = "A cat sat down on the Send me a message button. Use the Pat the cat button in the issue to move it.";
   }
 
   async function fixTheCat() {
@@ -670,9 +670,10 @@
     if (catState !== "blocking") return;
     catState = "fixing";
     fixBtn.setAttribute("aria-disabled", "true");
-    fixBtn.textContent = "Fixing…";
+    fixBtn.textContent = "Patting…";
+    say("purrr…", 1400);
 
-    ["Found the cause: one cat", "Moved the cat backstage", "Put the layout back", "Tested the button: it works"].forEach(addStep);
+    ["Found the cause: one cat", "Gave it a gentle pat", "It went backstage for a nap", "Tested the button: it works"].forEach(addStep);
     const [step1, step2, step3, step4] = issueSteps.children;
     const reveal = (li) => li.classList.remove("opacity-0");
     reveal(step1);
@@ -697,23 +698,18 @@
     issueBadge.classList.replace("bg-mark", "bg-line");
     issueBadge.classList.replace("text-on-mark", "text-on-line");
     issue.classList.replace("border-mark", "border-line");
-    issueTitle.textContent = "Fixed in one click";
-    issueText.textContent = "The cat is asleep backstage, and the button works again.";
+    issueTitle.textContent = "Fixed with one pat";
+    issueText.textContent = "The cat is napping backstage, and the button works again.";
     fixBtn.removeAttribute("aria-disabled");
     fixBtn.textContent = "Close";
-    status.textContent = "Fixed. The cat is asleep backstage, and the Send me a message button works again.";
+    status.textContent = "Fixed. The cat is napping backstage, and the Send me a message button works again.";
   }
 
   fixBtn.addEventListener("click", fixTheCat);
+  // Clicking the cat pats it too
   cat.addEventListener("click", () => {
-    if (catState === "blocking") {
-      say("mrrp. (not moving)");
-      fixBtn.classList.remove("is-nudged");
-      void fixBtn.offsetWidth;
-      fixBtn.classList.add("is-nudged");
-    } else if (catState === "asleep") {
-      say("zzz…");
-    }
+    if (catState === "blocking") fixTheCat();
+    else if (catState === "asleep") say("zzz…");
   });
 
   // The cat turns up once per visit, when the contact panel is mostly in view
