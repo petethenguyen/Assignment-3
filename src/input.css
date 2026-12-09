@@ -410,6 +410,95 @@
   transform-origin: center;
 }
 
+/* ---------------------------------------------------------------
+   The cat
+   Near the end a cat sits on "Send me a message". The visitor fixes it,
+   and the cat goes to sleep backstage. Driven by assets/main.js.
+---------------------------------------------------------------- */
+.cat {
+  width: 168px;
+  height: 140px;
+  cursor: pointer;
+  transition: transform 1.8s linear;
+}
+.cat svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  transition: opacity 0.35s ease-out;
+}
+.cat .cat-sleep { opacity: 0; }
+.cat.is-asleep .cat-sit { opacity: 0; }
+.cat.is-asleep .cat-sleep { opacity: 1; }
+.cat.is-walking .cat-sit {
+  animation: cat-step 0.32s ease-in-out infinite alternate;
+}
+@keyframes cat-step {
+  from { transform: translateY(0) rotate(-3deg); }
+  to   { transform: translateY(-5px) rotate(3deg); }
+}
+.cat.is-moving { transition: transform 0.9s cubic-bezier(0.5, 0, 0.3, 1); }
+
+.cat-bubble {
+  position: absolute;
+  top: -10px;
+  left: 78%;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--line);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease-out, transform 0.3s var(--ease-out-soft);
+}
+.cat-bubble.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* What the cat knocked over */
+.talk-text {
+  display: inline-block;
+  transform-origin: 8% 100%;
+  transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#contact-email {
+  transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.cat-chaos .talk-text { transform: rotate(-8deg) translateY(14px); }
+.cat-chaos #contact-email { transform: rotate(4deg) translate(22px, 6px); }
+
+/* The fix */
+#send-message.is-tested {
+  box-shadow: 0 0 0 4px var(--panel), 0 0 0 7px var(--mark);
+}
+.cat-bed {
+  opacity: 0;
+  transition: opacity 0.5s ease-out 0.3s;
+}
+.cat-bed.show { opacity: 1; }
+.cat-issue:not([hidden]) {
+  animation: issue-in 0.4s var(--ease-out-soft) both;
+}
+@keyframes issue-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+#cat-fix.is-nudged {
+  animation: nudge 0.5s ease-in-out;
+}
+@keyframes nudge {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat, .cat.is-moving, .talk-text, #contact-email { transition: none !important; }
+  .cat.is-walking .cat-sit, .cat-issue:not([hidden]), #cat-fix.is-nudged { animation: none !important; }
+}
+
 /* View transition for the theme switch (circular reveal) */
 ::view-transition-old(root),
 ::view-transition-new(root) {

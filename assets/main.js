@@ -5,6 +5,7 @@
      The nav is a flight: a plane takes off at "home" and lands at "contact"; a baggage cart follows on the ground.
   3. Backstage: reveals the grid, design notes and live accessibility checks behind the page.
   4. Scroll effects: line drawings sketch themselves, grades stamp on, "Let's talk." slides in.
+  5. The cat: near the end a cat sits on the main button; the visitor fixes it and the cat sleeps backstage.
 */
 (() => {
   const root = document.documentElement;
@@ -585,4 +586,155 @@
   });
   reduceMotion.addEventListener("change", onScroll);
   onScroll();
+
+  /* ------------------------------------------------------------------
+     5. The cat
+  ------------------------------------------------------------------ */
+  const catPanel = document.getElementById("contact-panel");
+  const cat = document.getElementById("cat");
+  const catBubble = cat.querySelector(".cat-bubble");
+  const catBed = document.getElementById("cat-bed");
+  const issue = document.getElementById("cat-issue");
+  const issueBadge = document.getElementById("cat-issue-badge");
+  const issueTitle = document.getElementById("cat-issue-title");
+  const issueText = document.getElementById("cat-issue-text");
+  const issueSteps = document.getElementById("cat-issue-steps");
+  const fixBtn = document.getElementById("cat-fix");
+  const sendBtn = document.getElementById("send-message");
+  let catState = "away"; // away → walking → blocking → fixing → asleep
+
+  // Where the cat goes: x is its left edge and y its top inside the contact panel.
+  // The cat box is 168 by 140, and each pose stands on the box's bottom edge.
+  const CAT_W = 168;
+  const CAT_H = 140;
+  const catSpots = {
+    start: () => ({ x: catPanel.clientWidth + 16, y: sendBtn.offsetTop + sendBtn.offsetHeight + 6 - CAT_H }),
+    button: () => ({
+      x: sendBtn.offsetLeft + sendBtn.offsetWidth / 2 - CAT_W / 2,
+      y: sendBtn.offsetTop + sendBtn.offsetHeight + 6 - CAT_H,
+    }),
+    bed: () => ({ x: catPanel.clientWidth - 24 - CAT_W, y: catPanel.clientHeight - 16 - CAT_H }),
+  };
+  const putCat = (spot) => {
+    const { x, y } = catSpots[spot]();
+    cat.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  };
+  const wait = (ms) => new Promise((done) => setTimeout(done, reduceMotion.matches ? Math.min(ms, 120) : ms));
+
+  function say(text, ms = 1600) {
+    catBubble.textContent = text;
+    catBubble.classList.add("show");
+    clearTimeout(say.timer);
+    say.timer = setTimeout(() => catBubble.classList.remove("show"), ms);
+  }
+
+  function addStep(text) {
+    const li = document.createElement("li");
+    li.className = "grid grid-cols-[1.25rem_1fr] gap-x-2 opacity-0 transition-opacity duration-300";
+    const tick = document.createElement("span");
+    tick.className = "font-bold text-line";
+    tick.setAttribute("aria-hidden", "true");
+    tick.textContent = "✓";
+    const label = document.createElement("span");
+    label.textContent = text;
+    li.append(tick, label);
+    issueSteps.appendChild(li);
+  }
+
+  async function catArrives() {
+    if (catState !== "away" || backstageOn()) return;
+    catState = "walking";
+    cat.hidden = false;
+    cat.classList.add("is-walking");
+    cat.style.transition = "none";
+    putCat("start");
+    cat.getBoundingClientRect(); // start from the edge before walking in
+    cat.style.transition = "";
+    putCat("button");
+    await wait(1800);
+    cat.classList.remove("is-walking");
+    catState = "blocking";
+    catPanel.classList.add("cat-chaos");
+    say("mrrp.");
+    await wait(500);
+    issue.hidden = false;
+    status.textContent = "A cat sat down on the Send me a message button. Use the Fix it button in the issue to fix it.";
+  }
+
+  async function fixTheCat() {
+    if (catState === "asleep") {
+      issue.hidden = true;
+      sendBtn.focus({ preventScroll: true });
+      return;
+    }
+    if (catState !== "blocking") return;
+    catState = "fixing";
+    fixBtn.setAttribute("aria-disabled", "true");
+    fixBtn.textContent = "Fixing…";
+
+    ["Found the cause: one cat", "Moved the cat backstage", "Put the layout back", "Tested the button: it works"].forEach(addStep);
+    const [step1, step2, step3, step4] = issueSteps.children;
+    const reveal = (li) => li.classList.remove("opacity-0");
+    reveal(step1);
+    await wait(500);
+    reveal(step2);
+    cat.classList.add("is-moving");
+    putCat("bed");
+    catBed.classList.add("show");
+    await wait(600);
+    cat.classList.add("is-asleep");
+    await wait(300);
+    reveal(step3);
+    catPanel.classList.remove("cat-chaos");
+    await wait(550);
+    reveal(step4);
+    sendBtn.classList.add("is-tested");
+    setTimeout(() => sendBtn.classList.remove("is-tested"), 1400);
+    await wait(500);
+
+    catState = "asleep";
+    issueBadge.textContent = "Fixed";
+    issueBadge.classList.replace("bg-mark", "bg-line");
+    issueBadge.classList.replace("text-on-mark", "text-on-line");
+    issue.classList.replace("border-mark", "border-line");
+    issueTitle.textContent = "Fixed in one click";
+    issueText.textContent = "The cat is asleep backstage, and the button works again.";
+    fixBtn.removeAttribute("aria-disabled");
+    fixBtn.textContent = "Close";
+    status.textContent = "Fixed. The cat is asleep backstage, and the Send me a message button works again.";
+  }
+
+  fixBtn.addEventListener("click", fixTheCat);
+  cat.addEventListener("click", () => {
+    if (catState === "blocking") {
+      say("mrrp. (not moving)");
+      fixBtn.classList.remove("is-nudged");
+      void fixBtn.offsetWidth;
+      fixBtn.classList.add("is-nudged");
+    } else if (catState === "asleep") {
+      say("zzz…");
+    }
+  });
+
+  // The cat turns up once per visit, when the contact panel is mostly in view
+  if ("IntersectionObserver" in window) {
+    const catWatch = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        catWatch.disconnect();
+        setTimeout(catArrives, reduceMotion.matches ? 0 : 600);
+      },
+      { threshold: 0.6 }
+    );
+    catWatch.observe(catPanel);
+  }
+
+  // Keep the cat on its spot whenever the panel changes size (the card grows or closes, the window resizes)
+  new ResizeObserver(() => {
+    if (catState !== "blocking" && catState !== "asleep") return;
+    cat.style.transition = "none";
+    putCat(catState === "blocking" ? "button" : "bed");
+    cat.getBoundingClientRect();
+    cat.style.transition = "";
+  }).observe(catPanel);
 })();
